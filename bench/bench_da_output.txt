@@ -1,0 +1,43 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║  LOGOS-Σ × LeanDA — đo chỗ giao nhau, trên calldata Ethereum mainnet THẬT     ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+payload = calldata thật: 8123805 byte (7.75 MiB), 16396 đối tượng giao dịch
+tham số LeanDA (hồ sơ b4-c64-r14-w1 họ công bố): ô = 64 symbol × 4 B = 256 B
+GIẢ ĐỊNH cần nói rõ: 4 B/symbol là suy đoán từ KoalaBear base field. Nếu họ dùng
+mở rộng bậc 5 thì ô lớn hơn ~5×, và mọi số ở Q2 dịch theo — kết luận định tính không đổi.
+
+── Q1  PAYLOAD CÓ GIẢM ĐƯỢC TRƯỚC KHI MÃ HOÁ RS KHÔNG ──
+   thô                                   :    7933.40 KiB
+   sàn entropy H₀=3.9303 bit/byte          :    3897.60 KiB   (2.035x)
+   L3-dedup ô 32 B (theo đối tượng)      :    3652.56 KiB   (2.172x)
+   ⟹ payload DA thật KHÔNG phải dữ liệu ngẫu nhiên; có cấu trúc để thu hoạch.
+
+── Q2  ĐỊNH LÝ 6 (KHUNG CẮT) ÁP CHO LƯỚI Ô LeanDA ──
+   độ hạt dedup                          byte còn lại      lợi
+   ô 32 B                                        3652.56K     2.172x
+   ô 64 B                                        4894.99K     1.621x
+   ô 128 B                                       6244.02K     1.271x
+   ô 256 B  ← đúng ô LeanDA                 6972.72K     1.138x
+   ô 512 B                                       7295.76K     1.087x
+   ⟹ Dedup ở độ hạt ô LeanDA (256 B) yếu hơn hẳn ở 32 B — đúng như Định lý 6 dự đoán:
+     khung ABI thật là 32 B, cắt thô hơn thì đánh mất cấu trúc. Hệ quả THIẾT KẾ:
+     dedup phải chạy ở tầng payload TRƯỚC khi vào lưới ô, KHÔNG chạy trên ô đã mã hoá.
+
+── Q3  QUY ĐỔI SANG THỜI GIAN PROVING (PHÉP CHIẾU, dùng số LeanDA CÔNG BỐ) ──
+   ⚠ Đây KHÔNG phải phép đo hệ thống LeanDA. Tôi chưa chạy LeanVM. Đây là phép chia
+     số byte cho thông lượng họ công bố, với giả định thông lượng tuyến tính theo payload.
+
+                                       payload KiB    proving (s)  toàn DAS (s)
+   calldata thô                            7933.4           8.74          12.73
+   sau L3-dedup 32 B                        3652.6           4.03           5.86
+   sàn entropy (giới hạn dưới)       3897.6           4.30           6.25
+
+   ⟹ giảm 2.172x byte phải chứng minh ⟹ tiết kiệm 4.72 s proving trên cửa sổ 60 block này.
+
+── ĐIỀU KHÔNG ĐƯỢC SUY RA TỪ BẢNG TRÊN ──
+   1. Rollup thật thường ĐÃ nén blob trước khi đăng. Số ở đây đo calldata L1 THÔ,
+      nên nó là CẬN TRÊN của phần lợi, không phải phần lợi thực tế trên blob đã nén.
+   2. Dedup xuyên blob cần trạng thái chung giữa các blob — LeanDA không có sẵn thứ đó.
+      Đó là công việc thiết kế CHƯA làm, không phải tính năng đã có.
+   3. Thông lượng proving chưa chắc tuyến tính theo payload (họ báo có 'proving-time
+      cliff' ở luỹ thừa 2). Phép chia ở Q3 bỏ qua hiệu ứng đó.

@@ -1,0 +1,1933 @@
+{
+ "source": "Ethereum mainnet via public JSON-RPC (REAL data, not synthetic)",
+ "endpoint": "https://ethereum-rpc.publicnode.com",
+ "fetched_utc": "2026-08-11T07:24:44Z",
+ "block_range": [
+  25730163,
+  25730222
+ ],
+ "n_blocks": 60,
+ "n_txs": 16396,
+ "calldata_bytes": 8123805,
+ "calldata_sha256": "dda561083ecab32c6ed50905a28aa8ffb8201dac0ffd1cd88d2cb8aed6863850",
+ "n_contracts": 383,
+ "code_bytes": 2734757,
+ "code_sha256": "a0e1c5a37d0c99067886ee69773a47646ca1992e8d5ea29a922d787be795e129",
+ "contracts": [
+  {
+   "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+   "calls": 2513,
+   "bytes": 11075
+  },
+  {
+   "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+   "calls": 1045,
+   "bytes": 2186
+  },
+  {
+   "address": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+   "calls": 265,
+   "bytes": 8628
+  },
+  {
+   "address": "0x278d858f05b94576c1e6f73285886876ff6ef8d2",
+   "calls": 161,
+   "bytes": 687
+  },
+  {
+   "address": "0x951f086a127e280724fd93ccc543f65065afeb5e",
+   "calls": 153,
+   "bytes": 4715
+  },
+  {
+   "address": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+   "calls": 116,
+   "bytes": 19499
+  },
+  {
+   "address": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+   "calls": 76,
+   "bytes": 3124
+  },
+  {
+   "address": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+   "calls": 75,
+   "bytes": 20805
+  },
+  {
+   "address": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+   "calls": 70,
+   "bytes": 16035
+  },
+  {
+   "address": "0x0000000000000068f116a894984e2db1123eb395",
+   "calls": 64,
+   "bytes": 23981
+  },
+  {
+   "address": "0x13e2a004ea4c77412c9806daadafd09de65645a3",
+   "calls": 57,
+   "bytes": 45
+  },
+  {
+   "address": "0xb276f62db0ce8ca2ca5bc522695be604521eac1c",
+   "calls": 51,
+   "bytes": 21425
+  },
+  {
+   "address": "0xa4fe5a5b9a846458a70cd0748228aed3bf65c2cd",
+   "calls": 51,
+   "bytes": 20004
+  },
+  {
+   "address": "0xccc88a9d1b4ed6b0eaba998850414b24f1c315be",
+   "calls": 50,
+   "bytes": 7746
+  },
+  {
+   "address": "0x173272739bd7aa6e4e214714048a9fe699453059",
+   "calls": 50,
+   "bytes": 2304
+  },
+  {
+   "address": "0x589dedbd617e0cbcb916a9223f4d1300c294236b",
+   "calls": 50,
+   "bytes": 17973
+  },
+  {
+   "address": "0xc02ab410f0734efa3f14628780e6e695156024c2",
+   "calls": 48,
+   "bytes": 11010
+  },
+  {
+   "address": "0x28b1dc1a5e3699a428bc51d234dfab7c9cb2a183",
+   "calls": 47,
+   "bytes": 24571
+  },
+  {
+   "address": "0x0439e60f02a8900a951603950d8d4527f400c3f1",
+   "calls": 46,
+   "bytes": 6000
+  },
+  {
+   "address": "0x827f9f24ca33e5872d4b5685a5dd7c7bc8417ba5",
+   "calls": 45,
+   "bytes": 195
+  },
+  {
+   "address": "0x4c82d1fbfe28c977cbb58d8c7ff8fcf9f70a2cca",
+   "calls": 43,
+   "bytes": 24546
+  },
+  {
+   "address": "0x98aeac77af684e461373a8d47ca066cdd290a49c",
+   "calls": 43,
+   "bytes": 10716
+  },
+  {
+   "address": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+   "calls": 43,
+   "bytes": 680
+  },
+  {
+   "address": "0x3d0f22bf11636cc9cb129e2b261eed35a487455c",
+   "calls": 43,
+   "bytes": 9843
+  },
+  {
+   "address": "0x31c8eacbffdd875c74b94b077895bd78cf1e64a3",
+   "calls": 42,
+   "bytes": 7967
+  },
+  {
+   "address": "0x881d40237659c251811cec9c364ef91dc08d300c",
+   "calls": 42,
+   "bytes": 8320
+  },
+  {
+   "address": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+   "calls": 42,
+   "bytes": 21738
+  },
+  {
+   "address": "0xb02016102e7ab27bce2c3087392098a09c2f0f2a",
+   "calls": 41,
+   "bytes": 11798
+  },
+  {
+   "address": "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5",
+   "calls": 40,
+   "bytes": 17973
+  },
+  {
+   "address": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+   "calls": 40,
+   "bytes": 5176
+  },
+  {
+   "address": "0xe73d53e3a982ab2750a0b76f9012e18b256cc243",
+   "calls": 39,
+   "bytes": 4913
+  },
+  {
+   "address": "0xda7afeed01fe625cf15d187a19f94b45f00b8c5f",
+   "calls": 38,
+   "bytes": 3995
+  },
+  {
+   "address": "0x380275805876ff19055ea900cdb2b46a94ecf20d",
+   "calls": 37,
+   "bytes": 17973
+  },
+  {
+   "address": "0x93c30e6e09f698cfea99b09b5166ed90cfaedd17",
+   "calls": 37,
+   "bytes": 24313
+  },
+  {
+   "address": "0xddb3422497e61e13543bea06989c0789117555c5",
+   "calls": 37,
+   "bytes": 7599
+  },
+  {
+   "address": "0x00fe78205f5f0e63b8ad2b2ae5337f538a610e04",
+   "calls": 36,
+   "bytes": 781
+  },
+  {
+   "address": "0x2744dfd9898f0babbc570cc594bbbc84b487a22b",
+   "calls": 35,
+   "bytes": 209
+  },
+  {
+   "address": "0xbdb3ba9ffe392549e1f8658dd2630c141fdf47b6",
+   "calls": 34,
+   "bytes": 11703
+  },
+  {
+   "address": "0xea360d73783f5799dd1ecc12e5447c780bb006b6",
+   "calls": 33,
+   "bytes": 918
+  },
+  {
+   "address": "0xf6337b38141c019cf7cd7a5752cbdf041a270bbb",
+   "calls": 32,
+   "bytes": 171
+  },
+  {
+   "address": "0xee7ae85f2fe2239e27d9c1e23fffe168d63b4055",
+   "calls": 30,
+   "bytes": 209
+  },
+  {
+   "address": "0x7a250d5630b4cf539739df2c5dacb4c659f2488d",
+   "calls": 30,
+   "bytes": 21943
+  },
+  {
+   "address": "0x68b3465833fb72a70ecdf485e0e4c7bd8665fc45",
+   "calls": 29,
+   "bytes": 24497
+  },
+  {
+   "address": "0xc1d13492285eb664951e201bf7c80c7c6318a1b5",
+   "calls": 27,
+   "bytes": 4635
+  },
+  {
+   "address": "0x91ff8bbd8ebb07893010d50a48a1609e5ebd8e34",
+   "calls": 27,
+   "bytes": 23591
+  },
+  {
+   "address": "0xd796118d6545692206ca9da2007bba531c86fb5e",
+   "calls": 26,
+   "bytes": 21034
+  },
+  {
+   "address": "0x87870bca3f3fd6335c3f4ce8392d69350b4fa4e2",
+   "calls": 25,
+   "bytes": 2400
+  },
+  {
+   "address": "0x0000000000001ff3684f28c67538d4d072c22734",
+   "calls": 25,
+   "bytes": 1009
+  },
+  {
+   "address": "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43",
+   "calls": 23,
+   "bytes": 6889
+  },
+  {
+   "address": "0xb92fe925dc43a0ecde6c8b1a2709c170ec4fff4f",
+   "calls": 23,
+   "bytes": 4720
+  },
+  {
+   "address": "0x514910771af9ca656af840dff83e8264ecf986ca",
+   "calls": 22,
+   "bytes": 3153
+  },
+  {
+   "address": "0x470879abd61fdca91436fe27ed87db2c8650f3e7",
+   "calls": 22,
+   "bytes": 19625
+  },
+  {
+   "address": "0xd862cdcfeb856c32b3c4f7563f4811d8ddfd42e2",
+   "calls": 21,
+   "bytes": 6820
+  },
+  {
+   "address": "0xbd0d173eeb87d57a09521c24388a12789f33ba96",
+   "calls": 21,
+   "bytes": 2201
+  },
+  {
+   "address": "0xeff6cb8b614999d130e537751ee99724d01aa167",
+   "calls": 21,
+   "bytes": 22429
+  },
+  {
+   "address": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+   "calls": 21,
+   "bytes": 9152
+  },
+  {
+   "address": "0x4de23f3f0fb3318287378adbde030cf61714b2f3",
+   "calls": 21,
+   "bytes": 23
+  },
+  {
+   "address": "0x6131b5fae19ea4f9d964eac0408e4408b66337b5",
+   "calls": 21,
+   "bytes": 18652
+  },
+  {
+   "address": "0x7448c7456a97769f6cd04f1e83a4a23ccdc46abd",
+   "calls": 20,
+   "bytes": 15393
+  },
+  {
+   "address": "0xbd216513d74c8cf14cf4747e6aaa6420ff64ee9e",
+   "calls": 20,
+   "bytes": 23877
+  },
+  {
+   "address": "0x98d4de9660f854c22a278057f029f55692b1ee1f",
+   "calls": 20,
+   "bytes": 162
+  },
+  {
+   "address": "0x1111113ccf1426a8e30e2bff5e005d929bf6a90a",
+   "calls": 18,
+   "bytes": 5619
+  },
+  {
+   "address": "0xad3b67bca8935cb510c8d18bd45f0b94f54a968f",
+   "calls": 17,
+   "bytes": 1167
+  },
+  {
+   "address": "0x99991c6aabba5a096f24f250b73580f5179b9999",
+   "calls": 17,
+   "bytes": 163
+  },
+  {
+   "address": "0xb300000b72deaeb607a12d5f54773d1c19c7028d",
+   "calls": 17,
+   "bytes": 180
+  },
+  {
+   "address": "0xca11bde05977b3631167028862be2a173976ca11",
+   "calls": 17,
+   "bytes": 3808
+  },
+  {
+   "address": "0xe12e0f117d23a5ccc57f8935cd8c4e80cd91ff01",
+   "calls": 17,
+   "bytes": 2675
+  },
+  {
+   "address": "0x18aaa7115705e8be94bffebde57af9bfc265b998",
+   "calls": 17,
+   "bytes": 1069
+  },
+  {
+   "address": "0x07964f135f276412b3182a3b2407b8dd45000000",
+   "calls": 17,
+   "bytes": 24122
+  },
+  {
+   "address": "0xcf6b8a78f5ddf39312d98aa138ea2a29e5ad851f",
+   "calls": 17,
+   "bytes": 23
+  },
+  {
+   "address": "0xd152f549545093347a162dce210e7293f1452150",
+   "calls": 16,
+   "bytes": 1780
+  },
+  {
+   "address": "0x77eb52e44db06777bce478159f25c0d55a295314",
+   "calls": 16,
+   "bytes": 2007
+  },
+  {
+   "address": "0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce",
+   "calls": 16,
+   "bytes": 4852
+  },
+  {
+   "address": "0x68749665ff8d2d112fa859aa293f07a622782f38",
+   "calls": 16,
+   "bytes": 2141
+  },
+  {
+   "address": "0xbe42b71df45b07d3c96a07c95cf129e90dec2bc0",
+   "calls": 16,
+   "bytes": 7787
+  },
+  {
+   "address": "0xbbbbb048b1a85ca221058c45525095b6a68bbbbb",
+   "calls": 15,
+   "bytes": 778
+  },
+  {
+   "address": "0x111111125421ca6dc452d289314280a0f8842a65",
+   "calls": 15,
+   "bytes": 24294
+  },
+  {
+   "address": "0x6d8a31aeb37824ce0c31d3564349283c0e7a080f",
+   "calls": 15,
+   "bytes": 8029
+  },
+  {
+   "address": "0x19917386eeae67b6ff7ddf07de4019fca40aa4ec",
+   "calls": 15,
+   "bytes": 778
+  },
+  {
+   "address": "0x00000f91109c4d0007e90000d9facad5298a0cac",
+   "calls": 14,
+   "bytes": 2018
+  },
+  {
+   "address": "0x8cc5c24a1666d3214340050315b82b2b6b0d9027",
+   "calls": 14,
+   "bytes": 18056
+  },
+  {
+   "address": "0x6c3ea9036406852006290770bedfcaba0e23a0e8",
+   "calls": 14,
+   "bytes": 1506
+  },
+  {
+   "address": "0x26d3681dfc9e4c8c79cfbf461adec8a21d5d73c5",
+   "calls": 14,
+   "bytes": 23562
+  },
+  {
+   "address": "0x5ff137d4b0fdcd49dca30c7cf57e578a026d2789",
+   "calls": 13,
+   "bytes": 23689
+  },
+  {
+   "address": "0x05211d57dcbc41adca65dc515d269ab72c55754a",
+   "calls": 13,
+   "bytes": 1191
+  },
+  {
+   "address": "0x131e64936a9ddf8fb94967d8c316a16c7fc7d0c2",
+   "calls": 13,
+   "bytes": 10944
+  },
+  {
+   "address": "0xbf7fe109f674ab1341d69e67a262e50ce87eb7c1",
+   "calls": 13,
+   "bytes": 6517
+  },
+  {
+   "address": "0x9ccc2f3ecde026230e11a5c8799ac7524f2bb294",
+   "calls": 13,
+   "bytes": 212
+  },
+  {
+   "address": "0x09c30cdcdd971423cb3ba757a47d56c35d06d818",
+   "calls": 13,
+   "bytes": 109
+  },
+  {
+   "address": "0x4d2fb5f8ec243fde4df1a9678b82238570c7e0e4",
+   "calls": 12,
+   "bytes": 123
+  },
+  {
+   "address": "0x8d8210a0252a706cb5de0c6f8e46b6d3692afc19",
+   "calls": 12,
+   "bytes": 413
+  },
+  {
+   "address": "0x574fc478bc45ce144105fa44d98b4b2e4bd442cb",
+   "calls": 12,
+   "bytes": 20473
+  },
+  {
+   "address": "0x28d9ccedf1b7ac9b3f090f4f0292837de87c1d39",
+   "calls": 12,
+   "bytes": 15762
+  },
+  {
+   "address": "0x1f2f10d1c40777ae1da742455c65828ff36df387",
+   "calls": 12,
+   "bytes": 13835
+  },
+  {
+   "address": "0x6982508145454ce325ddbe47a25d4ec3d2311933",
+   "calls": 12,
+   "bytes": 4517
+  },
+  {
+   "address": "0x175e1d4dcc6d3a567ddff95a6f8e6bc7b67d96a2",
+   "calls": 12,
+   "bytes": 23
+  },
+  {
+   "address": "0x94314a14df63779c99c0764a30e0cd22fa78fc0e",
+   "calls": 11,
+   "bytes": 7421
+  },
+  {
+   "address": "0x45804880de22913dafe09f4980848ece6ecbaf78",
+   "calls": 11,
+   "bytes": 1506
+  },
+  {
+   "address": "0x388c818ca8b9251b393131c08a736a67ccb19297",
+   "calls": 11,
+   "bytes": 2019
+  },
+  {
+   "address": "0xbee3211ab312a8d065c4fef0247448e17a8da000",
+   "calls": 11,
+   "bytes": 1855
+  },
+  {
+   "address": "0x3e07be15370d8b12d80a159a7ef14b9e51869497",
+   "calls": 10,
+   "bytes": 6628
+  },
+  {
+   "address": "0x97ccdbea4632140639ad5ea9b944aa034eb15fd4",
+   "calls": 10,
+   "bytes": 16914
+  },
+  {
+   "address": "0xfd03abcadaf3f930fa4e37eb2f6ea3a44a41b7f0",
+   "calls": 10,
+   "bytes": 18817
+  },
+  {
+   "address": "0x0000000aa232009084bd71a5797d089aa4edfad4",
+   "calls": 10,
+   "bytes": 23569
+  },
+  {
+   "address": "0xad29f2723fcdbcf665f210f25e06f97477e417cf",
+   "calls": 10,
+   "bytes": 3953
+  },
+  {
+   "address": "0xd7f86b4b8cae7d942340ff628f82735b7a20893a",
+   "calls": 10,
+   "bytes": 24094
+  },
+  {
+   "address": "0xf4e147db314947fc1275a8cbb6cde48c510cd8cf",
+   "calls": 9,
+   "bytes": 135
+  },
+  {
+   "address": "0xe08d97e151473a848c3d9ca3f323cb720472d015",
+   "calls": 9,
+   "bytes": 6818
+  },
+  {
+   "address": "0x526526528f35ac738177003b8773b402b8df8143",
+   "calls": 9,
+   "bytes": 141
+  },
+  {
+   "address": "0x81b962f00e25f5bcb11d4904e60e59a74c40c71c",
+   "calls": 9,
+   "bytes": 11436
+  },
+  {
+   "address": "0xa56bf6bda24c7c97da2014e734e2e70bea3b2760",
+   "calls": 9,
+   "bytes": 7479
+  },
+  {
+   "address": "0xb7fd1d069a01f81e972b3b44a75d64655bf8b58e",
+   "calls": 9,
+   "bytes": 986
+  },
+  {
+   "address": "0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9",
+   "calls": 9,
+   "bytes": 2491
+  },
+  {
+   "address": "0xbc1d9760bd6ca468ca9fb5ff2cfbeac35d86c973",
+   "calls": 9,
+   "bytes": 22123
+  },
+  {
+   "address": "0x6964a40148ee51e4b4fc2290fed6ad2b7df4dd2f",
+   "calls": 9,
+   "bytes": 6837
+  },
+  {
+   "address": "0x84cab37995229530d9e6e5cff2f8f4ebe4517d66",
+   "calls": 9,
+   "bytes": 16930
+  },
+  {
+   "address": "0x663dc15d3c1ac63ff12e45ab68fea3f0a883c251",
+   "calls": 9,
+   "bytes": 2141
+  },
+  {
+   "address": "0xfaba6f8e4a5e8ab82f62fe7c39859fa577269be3",
+   "calls": 9,
+   "bytes": 11822
+  },
+  {
+   "address": "0x1abaea1f7c830bd89acc67ec4af516284b1bc33c",
+   "calls": 8,
+   "bytes": 1852
+  },
+  {
+   "address": "0xc36442b4a4522e871399cd717abdd847ab11fe88",
+   "calls": 8,
+   "bytes": 24384
+  },
+  {
+   "address": "0x6c76de483f1752ac8473e2b4983a873991e70da7",
+   "calls": 8,
+   "bytes": 9052
+  },
+  {
+   "address": "0x77b85afbcd336993ac1c65057531c5a5b33b76b8",
+   "calls": 8,
+   "bytes": 14518
+  },
+  {
+   "address": "0xff20817765cb7f73d4bde2e66e067e58d11095c2",
+   "calls": 8,
+   "bytes": 13920
+  },
+  {
+   "address": "0x29469395eaf6f95920e59f858042f0e28d98a20b",
+   "calls": 8,
+   "bytes": 658
+  },
+  {
+   "address": "0x7c5a71c9fefbc7691f9d4ac7baf70c743792f716",
+   "calls": 8,
+   "bytes": 2248
+  },
+  {
+   "address": "0x59da89baee7c773f991731fca0a8bba58d511c05",
+   "calls": 8,
+   "bytes": 22487
+  },
+  {
+   "address": "0x225a38bc71102999dd13478bfabd7c4d53f2dc17",
+   "calls": 8,
+   "bytes": 8647
+  },
+  {
+   "address": "0x89c6340b1a1f4b25d36cd8b063d49045caf3f818",
+   "calls": 8,
+   "bytes": 8185
+  },
+  {
+   "address": "0xbca3039a18c0d2f2f84ba8a028c67290bc045afa",
+   "calls": 8,
+   "bytes": 2227
+  },
+  {
+   "address": "0x29ef46035e9fa3d570c598d3266424ca11413b0c",
+   "calls": 8,
+   "bytes": 1628
+  },
+  {
+   "address": "0x52b35406cb2fb5e0038edecfc129a152a1f74087",
+   "calls": 8,
+   "bytes": 3745
+  },
+  {
+   "address": "0x7987f03462200b3d8a072e02c89a8a41dcb124ee",
+   "calls": 7,
+   "bytes": 7154
+  },
+  {
+   "address": "0x78ace9b2ee9a31737fad748015266a59f32dc79a",
+   "calls": 7,
+   "bytes": 23
+  },
+  {
+   "address": "0xa0c68c638235ee32657e8f720a23cec1bfc77c77",
+   "calls": 7,
+   "bytes": 2949
+  },
+  {
+   "address": "0x2cebe55c5dcfa3adf2db0b1e3c4ee18056ff6e3e",
+   "calls": 7,
+   "bytes": 8169
+  },
+  {
+   "address": "0x8292bb45bf1ee4d140127049757c2e0ff06317ed",
+   "calls": 7,
+   "bytes": 238
+  },
+  {
+   "address": "0x4c1746a800d224393fe2470c70a35717ed4ea5f1",
+   "calls": 7,
+   "bytes": 170
+  },
+  {
+   "address": "0xc2338e30ed76070490e650ddaf93c6829b34970c",
+   "calls": 7,
+   "bytes": 6025
+  },
+  {
+   "address": "0xaa25602bccf3bbde8e2f0f09f3a1f6def54593c0",
+   "calls": 7,
+   "bytes": 738
+  },
+  {
+   "address": "0x59e16fccd424cc24e280be16e11bcd56fb0ce547",
+   "calls": 7,
+   "bytes": 9739
+  },
+  {
+   "address": "0xf17e65822b568b3903685a7c9f496cf7656cc6c2",
+   "calls": 7,
+   "bytes": 2260
+  },
+  {
+   "address": "0xabebfb0918e9f5e9c590f46edb363156f56768d8",
+   "calls": 7,
+   "bytes": 24216
+  },
+  {
+   "address": "0x22cb221cae98d6097082c80158b1472c45fed729",
+   "calls": 7,
+   "bytes": 45
+  },
+  {
+   "address": "0xea7f2d6e29772a610212e6731fa5d2265c3a8437",
+   "calls": 7,
+   "bytes": 17
+  },
+  {
+   "address": "0x32b4d049fe4c888d2b92eecaf729f44df6b1f36e",
+   "calls": 7,
+   "bytes": 7973
+  },
+  {
+   "address": "0x3e8282bd1bfabd23249701e978e9db3df3d7073a",
+   "calls": 7,
+   "bytes": 20300
+  },
+  {
+   "address": "0xb0f09ea9ae0515c3551080d4a745c8115aa30e37",
+   "calls": 7,
+   "bytes": 10788
+  },
+  {
+   "address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+   "calls": 7,
+   "bytes": 12567
+  },
+  {
+   "address": "0x27ad186bb115a2b41fb64553efd4ba5a74b83b08",
+   "calls": 7,
+   "bytes": 23671
+  },
+  {
+   "address": "0x98c3d3183c4b8a650614ad179a1a98be0a8d6b8e",
+   "calls": 7,
+   "bytes": 11888
+  },
+  {
+   "address": "0xe592427a0aece92de3edee1f18e0157c05861564",
+   "calls": 7,
+   "bytes": 12070
+  },
+  {
+   "address": "0xa7ca97899a8ba804855bd7b9fe4a185f352003c1",
+   "calls": 7,
+   "bytes": 18880
+  },
+  {
+   "address": "0x3d90f66b534dd8482b181e24655a9e8265316be9",
+   "calls": 7,
+   "bytes": 2206
+  },
+  {
+   "address": "0xee100c0405021be2ce2a263780a0f16f9fcdf35e",
+   "calls": 7,
+   "bytes": 982
+  },
+  {
+   "address": "0x5cbd953decae9bd8ea8d5c42c8637aca87795e0f",
+   "calls": 7,
+   "bytes": 45
+  },
+  {
+   "address": "0x709de0b97e369661c99ad54f2b858139897d3dba",
+   "calls": 7,
+   "bytes": 12062
+  },
+  {
+   "address": "0xe679f6513e7cafdcb997f5b7678d785c04827208",
+   "calls": 7,
+   "bytes": 8276
+  },
+  {
+   "address": "0x4313c378cc91ea583c91387b9216e2c03096b27f",
+   "calls": 6,
+   "bytes": 2227
+  },
+  {
+   "address": "0x140022b7000081000001094700609300d2187dab",
+   "calls": 6,
+   "bytes": 21818
+  },
+  {
+   "address": "0x6566194141eefa99af43bb5aa71460ca2dc90245",
+   "calls": 6,
+   "bytes": 1547
+  },
+  {
+   "address": "0xd533a949740bb3306d119cc777fa900ba034cd52",
+   "calls": 6,
+   "bytes": 4369
+  },
+  {
+   "address": "0x445f16314284b43dfa1fd3cd77b9dea4a1bebd97",
+   "calls": 6,
+   "bytes": 209
+  },
+  {
+   "address": "0xfe0c30065b384f05761f15d0cc899d4f9f9cc0eb",
+   "calls": 6,
+   "bytes": 7889
+  },
+  {
+   "address": "0x888888888889758f76e7103c6cbf23abbf58f946",
+   "calls": 6,
+   "bytes": 287
+  },
+  {
+   "address": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+   "calls": 6,
+   "bytes": 5725
+  },
+  {
+   "address": "0x163f8c2467924be0ae7b5347228cabf260318753",
+   "calls": 6,
+   "bytes": 4738
+  },
+  {
+   "address": "0x3d9846705612c2db47edf659c48034c752f0da99",
+   "calls": 6,
+   "bytes": 22723
+  },
+  {
+   "address": "0x69460570c93f9de5e2edbc3052bf10125f0ca22d",
+   "calls": 6,
+   "bytes": 5208
+  },
+  {
+   "address": "0x8b1484d57abbe239bb280661377363b03c89caea",
+   "calls": 6,
+   "bytes": 170
+  },
+  {
+   "address": "0x0000000000a39bb272e79075ade125fd351887ac",
+   "calls": 6,
+   "bytes": 676
+  },
+  {
+   "address": "0x3a5cc8689d1b0cef2c317bc5c0ad6ce88b27d597",
+   "calls": 6,
+   "bytes": 3575
+  },
+  {
+   "address": "0x50c4e75a512f2a14a7b304787adf79c4531a5909",
+   "calls": 6,
+   "bytes": 1469
+  },
+  {
+   "address": "0x2b487ae1cdf51e63a50bd3809523be78c938e33e",
+   "calls": 6,
+   "bytes": 8095
+  },
+  {
+   "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+   "calls": 6,
+   "bytes": 1550
+  },
+  {
+   "address": "0xc944e90c64b2c07662a292be6244bdf05cda44a7",
+   "calls": 6,
+   "bytes": 6082
+  },
+  {
+   "address": "0x7ec8a30a34b86927dc77b302603d1d53e640bef7",
+   "calls": 6,
+   "bytes": 352
+  },
+  {
+   "address": "0xfc82bb4ba86045af6f327323a46e80412b91b27d",
+   "calls": 6,
+   "bytes": 5479
+  },
+  {
+   "address": "0x91b5f631e51472cb186e23d8f8baa285cf994e98",
+   "calls": 6,
+   "bytes": 212
+  },
+  {
+   "address": "0x004395edb43efca9885cedad51ec9faf93bd34ac",
+   "calls": 6,
+   "bytes": 22904
+  },
+  {
+   "address": "0xe171afcd1e0394b3312e68ca823d5bc87f3db311",
+   "calls": 6,
+   "bytes": 3745
+  },
+  {
+   "address": "0x467719ad09025fcc6cf6f8311755809d45a5e5f3",
+   "calls": 6,
+   "bytes": 5200
+  },
+  {
+   "address": "0x3314fb492a5d205a601f2a0521fafbd039502fc3",
+   "calls": 6,
+   "bytes": 10734
+  },
+  {
+   "address": "0xff0f50fa7016e4390cb6b069347c635cfd035c6b",
+   "calls": 6,
+   "bytes": 23
+  },
+  {
+   "address": "0x3391aade96c1b96e23ef7f910b58b5c708b96ce5",
+   "calls": 6,
+   "bytes": 171
+  },
+  {
+   "address": "0x56072c95faa701256059aa122697b133aded9279",
+   "calls": 6,
+   "bytes": 4852
+  },
+  {
+   "address": "0x81463b0f960f247f704377661ec81c1fd65b5128",
+   "calls": 6,
+   "bytes": 20273
+  },
+  {
+   "address": "0xb1d1eae60eea9525032a6dcb4c1ce336a1de71be",
+   "calls": 5,
+   "bytes": 1167
+  },
+  {
+   "address": "0xd72a6ba4a87ddb33e801b3f1c7750b2d0911fc6c",
+   "calls": 5,
+   "bytes": 2227
+  },
+  {
+   "address": "0x3d451641ba291a9ae1a9666396a0f1e3ee602bb3",
+   "calls": 5,
+   "bytes": 163
+  },
+  {
+   "address": "0xb48c6b24f36307c7a1f2a9281e978a9ef2902ba5",
+   "calls": 5,
+   "bytes": 2008
+  },
+  {
+   "address": "0x1a07cc4bd17e0118bdb54d70990d2158abad7a2d",
+   "calls": 5,
+   "bytes": 2201
+  },
+  {
+   "address": "0x0fc2a55d5bd13033f1ee0cdd11f60f7efe66f467",
+   "calls": 5,
+   "bytes": 1490
+  },
+  {
+   "address": "0x81d40f21f12a8f0e3252bccb954d722d4c464b64",
+   "calls": 5,
+   "bytes": 2175
+  },
+  {
+   "address": "0x2e5110cf18678ec99818bfaa849b8c881744b776",
+   "calls": 5,
+   "bytes": 2840
+  },
+  {
+   "address": "0x3cc54aea7caea1547ee868fb907b8d9835323051",
+   "calls": 5,
+   "bytes": 11487
+  },
+  {
+   "address": "0xfaf17849fb05a11a4e233f221bac99ca43fc83f8",
+   "calls": 5,
+   "bytes": 170
+  },
+  {
+   "address": "0xac4c6e212a361c968f1725b4d055b47e63f80b75",
+   "calls": 5,
+   "bytes": 4978
+  },
+  {
+   "address": "0x937897fe19f675c96a71078820f21ca9bd637180",
+   "calls": 5,
+   "bytes": 806
+  },
+  {
+   "address": "0xd1d2eb1b1e90b638588728b4130137d262c87cae",
+   "calls": 5,
+   "bytes": 680
+  },
+  {
+   "address": "0x81cba6291a4a1876c0ba5713076c790c309b2b9d",
+   "calls": 5,
+   "bytes": 45
+  },
+  {
+   "address": "0x41b723c73fe13e8f979d5fa80229ce7f24ebedb8",
+   "calls": 5,
+   "bytes": 3903
+  },
+  {
+   "address": "0xda5e1988097297dcdc1f90d4dfe7909e847cbef6",
+   "calls": 5,
+   "bytes": 1159
+  },
+  {
+   "address": "0x367c1eaf14aa06b78ce76bd0243297de79d85270",
+   "calls": 5,
+   "bytes": 806
+  },
+  {
+   "address": "0xab1c95da33dfb955b3eadae035dad3d132ed851e",
+   "calls": 5,
+   "bytes": 23
+  },
+  {
+   "address": "0x3b4d794a66304f130a4db8f2551b0070dfcf5ca7",
+   "calls": 5,
+   "bytes": 1367
+  },
+  {
+   "address": "0x2798b1cc5a993085e8a9d46e80499f1b63f42204",
+   "calls": 5,
+   "bytes": 4780
+  },
+  {
+   "address": "0x0e87bf5286c4091e0eeb7814d802115dfbb4c4cd",
+   "calls": 5,
+   "bytes": 7938
+  },
+  {
+   "address": "0x447a03c131c0a97a8b8d548e3cd81aec4ce05d73",
+   "calls": 5,
+   "bytes": 21494
+  },
+  {
+   "address": "0x57e114b691db790c35207b2e685d4a43181e6061",
+   "calls": 5,
+   "bytes": 7713
+  },
+  {
+   "address": "0x009a8dbad7000f0000009b002d050058ca881b57",
+   "calls": 5,
+   "bytes": 13529
+  },
+  {
+   "address": "0x147021b2ecce20f3ac68a85cd4677dc0224de53f",
+   "calls": 5,
+   "bytes": 23
+  },
+  {
+   "address": "0x00000000000762339537bd0fd01e44f661bd8f67",
+   "calls": 4,
+   "bytes": 23
+  },
+  {
+   "address": "0x07041776f5007aca2a54844f50503a18a72a8b68",
+   "calls": 4,
+   "bytes": 2921
+  },
+  {
+   "address": "0x02e5be68d46dac0b524905bff209cf47ee6db2a9",
+   "calls": 4,
+   "bytes": 1005
+  },
+  {
+   "address": "0xd4d0de1cf72ad673a253dd6b5dd3f1feb666bdbf",
+   "calls": 4,
+   "bytes": 3371
+  },
+  {
+   "address": "0x8a25a24ede9482c4fc0738f99611be58f1c839ab",
+   "calls": 4,
+   "bytes": 171
+  },
+  {
+   "address": "0x4d224452801aced8b2f0aebe155379bb5d594381",
+   "calls": 4,
+   "bytes": 2244
+  },
+  {
+   "address": "0x04b57729e21a1a8c8b787013d1dbd81e4001163c",
+   "calls": 4,
+   "bytes": 163
+  },
+  {
+   "address": "0x1103fc560de8b710983e7f3ec09d587f3f848566",
+   "calls": 4,
+   "bytes": 24437
+  },
+  {
+   "address": "0x1c479675ad559dc151f6ec7ed3fbf8cee79582b6",
+   "calls": 4,
+   "bytes": 2147
+  },
+  {
+   "address": "0x63b2d3b0a26c1938bb0ae9779b96073946d4e4af",
+   "calls": 4,
+   "bytes": 170
+  },
+  {
+   "address": "0xa8c1c98aaf99a5dfc907d61b892b2ad624901185",
+   "calls": 4,
+   "bytes": 5686
+  },
+  {
+   "address": "0x0f5d2fb29fb7d3cfee444a200298f468908cc942",
+   "calls": 4,
+   "bytes": 3045
+  },
+  {
+   "address": "0x5df7e5df27508f2b5ee56180740303583807526c",
+   "calls": 4,
+   "bytes": 1032
+  },
+  {
+   "address": "0x4d1bd738b510317fc70409ad81a5567381e0f469",
+   "calls": 4,
+   "bytes": 12906
+  },
+  {
+   "address": "0x60943cb06b76a24431659165c81a03c16f1c325c",
+   "calls": 4,
+   "bytes": 2227
+  },
+  {
+   "address": "0xcb1592591996765ec0efc1f92599a19767ee5ffa",
+   "calls": 4,
+   "bytes": 6001
+  },
+  {
+   "address": "0x864ac60596435031cdd28257091c26c62e53e44d",
+   "calls": 4,
+   "bytes": 2739
+  },
+  {
+   "address": "0xb685760ebd368a891f27ae547391f4e2a289895b",
+   "calls": 4,
+   "bytes": 4503
+  },
+  {
+   "address": "0x3ee18b2214aff97000d974cf647e7c347e8fa585",
+   "calls": 4,
+   "bytes": 680
+  },
+  {
+   "address": "0x337685fdab40d39bd02028545a4ffa7d287cc3e2",
+   "calls": 4,
+   "bytes": 8840
+  },
+  {
+   "address": "0xd5af607a0276e8395d63f82da513837d18349371",
+   "calls": 4,
+   "bytes": 23
+  },
+  {
+   "address": "0x5523985926aa12ba58dc5ad00ddca99678d7227e",
+   "calls": 4,
+   "bytes": 2141
+  },
+  {
+   "address": "0x6908b9748449a90adac63d7877ff9f0ae37e4fc9",
+   "calls": 4,
+   "bytes": 171
+  },
+  {
+   "address": "0x604dd02d620633ae427888d41bfd15e38483736e",
+   "calls": 4,
+   "bytes": 855
+  },
+  {
+   "address": "0xe83dd605b70b47c8af86580bdd4fcb987ff36e60",
+   "calls": 4,
+   "bytes": 15513
+  },
+  {
+   "address": "0xbf7a7b6300efef494cfe81f6c06818673f7e09d0",
+   "calls": 4,
+   "bytes": 8859
+  },
+  {
+   "address": "0x37996e762fa8b671869740c79eb33f625b3bf92a",
+   "calls": 4,
+   "bytes": 1047
+  },
+  {
+   "address": "0x3ef3d8ba38ebe18db133cec108f4d14ce00dd9ae",
+   "calls": 4,
+   "bytes": 231
+  },
+  {
+   "address": "0xba50933c268f567bdc86e1ac131be072c6b0b71a",
+   "calls": 4,
+   "bytes": 3470
+  },
+  {
+   "address": "0x1cf53fd9cd0b713be29f2b41ca17a943f138727f",
+   "calls": 4,
+   "bytes": 130
+  },
+  {
+   "address": "0x7d9f4ca54131e588fc1fe577973b55fb11231e76",
+   "calls": 4,
+   "bytes": 3071
+  },
+  {
+   "address": "0x672061b75f770331b0c7c2a566a9ac0a9ba331d2",
+   "calls": 4,
+   "bytes": 23931
+  },
+  {
+   "address": "0xfedc5f4a6c38211c1338aa411018dfaf26612c08",
+   "calls": 4,
+   "bytes": 824
+  },
+  {
+   "address": "0x50327c6c5a14dcade707abad2e27eb517df87ab5",
+   "calls": 4,
+   "bytes": 7088
+  },
+  {
+   "address": "0x25b4f5d4c314bcd5d7962734936c957b947cb7cf",
+   "calls": 4,
+   "bytes": 4538
+  },
+  {
+   "address": "0xec2c96e75b09e29b66bf2ee5c37fa749ef9aa7c7",
+   "calls": 4,
+   "bytes": 4432
+  },
+  {
+   "address": "0x80a64c6d7f12c47b7c66c5b4e20e72bc1fcd5d9e",
+   "calls": 4,
+   "bytes": 797
+  },
+  {
+   "address": "0xf977adad470808a92c2765f6fb37df211db4e823",
+   "calls": 4,
+   "bytes": 3575
+  },
+  {
+   "address": "0x14f2982d601c9458f93bd70b218933a6f8165e7b",
+   "calls": 4,
+   "bytes": 3321
+  },
+  {
+   "address": "0x3e76dd57e649a263a532cc9bcc58b32a065fb2a4",
+   "calls": 4,
+   "bytes": 7315
+  },
+  {
+   "address": "0x6f66b95a0c512f3497fb46660e0bc3b94b989f8d",
+   "calls": 4,
+   "bytes": 14944
+  },
+  {
+   "address": "0x36cfe1568461e499391ef0a555300f1ae2da2439",
+   "calls": 4,
+   "bytes": 21808
+  },
+  {
+   "address": "0x7e4f6301e2375b4f1100b38907b24ecdbb46445c",
+   "calls": 4,
+   "bytes": 45
+  },
+  {
+   "address": "0x4d5838897c05ec816afcce431556bfa7d35fbcd5",
+   "calls": 4,
+   "bytes": 23
+  },
+  {
+   "address": "0x967da4048cd07ab37855c090aaf366e4ce1b9f48",
+   "calls": 4,
+   "bytes": 5566
+  },
+  {
+   "address": "0x75b1094abe06cefbda3f4d173020980c9fcbff83",
+   "calls": 4,
+   "bytes": 45
+  },
+  {
+   "address": "0x1eeda6359b726f7e5a662288ed7f1793ed6788b9",
+   "calls": 4,
+   "bytes": 778
+  },
+  {
+   "address": "0x5c3acd262ea9a91fb784394c26c93bc2ce31d606",
+   "calls": 3,
+   "bytes": 7484
+  },
+  {
+   "address": "0xe3985e6b61b814f7cdb188766562ba71b446b46d",
+   "calls": 3,
+   "bytes": 8466
+  },
+  {
+   "address": "0x923c67ced114dd7341e65c0e2be47f3b0927d667",
+   "calls": 3,
+   "bytes": 130
+  },
+  {
+   "address": "0x07dd40fdfdb9c086ced4da0eab56c80987f2d8de",
+   "calls": 3,
+   "bytes": 6640
+  },
+  {
+   "address": "0xc0c7eb4a39baa77fd52715bd1dce2246df85e489",
+   "calls": 3,
+   "bytes": 4780
+  },
+  {
+   "address": "0x42e213a3ad048e899b89ea8cb11d21bc97b84748",
+   "calls": 3,
+   "bytes": 13835
+  },
+  {
+   "address": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+   "calls": 3,
+   "bytes": 16165
+  },
+  {
+   "address": "0x6a1a1c0cfb3d3c538e13d36d608a5bcaa992fc78",
+   "calls": 3,
+   "bytes": 11514
+  },
+  {
+   "address": "0x6a000f20005980200259b80c5102003040001068",
+   "calls": 3,
+   "bytes": 24562
+  },
+  {
+   "address": "0xee030ec6f4307411607e55acd08e628ae6655b86",
+   "calls": 3,
+   "bytes": 20281
+  },
+  {
+   "address": "0xae4533189c7281501f04ba4b7c37e3aded402902",
+   "calls": 3,
+   "bytes": 11383
+  },
+  {
+   "address": "0xffa397285ce46fb78c588a9e993286aac68c37cd",
+   "calls": 3,
+   "bytes": 751
+  },
+  {
+   "address": "0x1f2deef0066b5ea22d703f434df7733ab6b93be8",
+   "calls": 3,
+   "bytes": 3575
+  },
+  {
+   "address": "0x0bc529c00c6401aef6d220be8c6ea1667f6ad93e",
+   "calls": 3,
+   "bytes": 6419
+  },
+  {
+   "address": "0xf8025292c031c2e78a29cefe0f63cd4d95d255e3",
+   "calls": 3,
+   "bytes": 23
+  },
+  {
+   "address": "0x2d5805a423d6ce771f06972ad4499f120902631a",
+   "calls": 3,
+   "bytes": 8491
+  },
+  {
+   "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+   "calls": 3,
+   "bytes": 4582
+  },
+  {
+   "address": "0x1f21d09c65bc8af92634dcd5a100b6d04f0c81c3",
+   "calls": 3,
+   "bytes": 5615
+  },
+  {
+   "address": "0xe60201989b8628f43dc0605f585a72bcf1f1e977",
+   "calls": 3,
+   "bytes": 5544
+  },
+  {
+   "address": "0x111111111117dc0aa78b770fa6a738034120c302",
+   "calls": 3,
+   "bytes": 7038
+  },
+  {
+   "address": "0xd82461784eb72d4b67cbab077989eb215315e272",
+   "calls": 3,
+   "bytes": 141
+  },
+  {
+   "address": "0x77e06c9eccf2e797fd462a92b6d7642ef85b0a44",
+   "calls": 3,
+   "bytes": 13919
+  },
+  {
+   "address": "0x524cab2ec69124574082676e6f654a18df49a048",
+   "calls": 3,
+   "bytes": 14559
+  },
+  {
+   "address": "0xa2b4c0af19cc16a6cfacce81f192b024d625817d",
+   "calls": 3,
+   "bytes": 13784
+  },
+  {
+   "address": "0x3e4c9e87b4c8904fea5e1e52cf15e3e6d96387b6",
+   "calls": 3,
+   "bytes": 23
+  },
+  {
+   "address": "0x08efcc2f3e61185d0ea7f8830b3fec9bfa2ee313",
+   "calls": 3,
+   "bytes": 22699
+  },
+  {
+   "address": "0x64f5aad0e38e2ff9f50f2e51e813e49c05aca41a",
+   "calls": 3,
+   "bytes": 826
+  },
+  {
+   "address": "0x0000317bec33af037b5fab2028f52d14658f6a56",
+   "calls": 3,
+   "bytes": 133
+  },
+  {
+   "address": "0xc040c7e5ba06e3f1ab5d1f45cc57ad3f997cd0a4",
+   "calls": 3,
+   "bytes": 23
+  },
+  {
+   "address": "0xd0f1fc820695c8000cc11c86092576fb1d4fe50a",
+   "calls": 3,
+   "bytes": 1794
+  },
+  {
+   "address": "0xca14007eff0db1f8135f4c25b34de49ab0d42766",
+   "calls": 3,
+   "bytes": 11561
+  },
+  {
+   "address": "0x97caca78ac2a94c67643d07843f85afaa44a3ea5",
+   "calls": 3,
+   "bytes": 5158
+  },
+  {
+   "address": "0x98f9d37a93d3b19085b64a76dea7aa053de2cf32",
+   "calls": 3,
+   "bytes": 23
+  },
+  {
+   "address": "0x3618605ad83a37147ee56472cff70b3a803ed85b",
+   "calls": 3,
+   "bytes": 808
+  },
+  {
+   "address": "0x75c4245c0c5193b056d6d13908c481bc60b14ffc",
+   "calls": 3,
+   "bytes": 881
+  },
+  {
+   "address": "0xd7dc10cdd7ef47df319322fa48446c19622799f2",
+   "calls": 3,
+   "bytes": 23
+  },
+  {
+   "address": "0x33b41fe18d3a39046ad672f8a0c8c415454f629c",
+   "calls": 3,
+   "bytes": 1167
+  },
+  {
+   "address": "0x3b0531eb02ab4ad72e7a531180beef9493a00dd2",
+   "calls": 3,
+   "bytes": 20004
+  },
+  {
+   "address": "0x58249a2ec05c1978bf21df1f5ec1847e42455cf4",
+   "calls": 3,
+   "bytes": 17973
+  },
+  {
+   "address": "0x503972ee3a62480f66e7a1bd485dd5f7da754bec",
+   "calls": 3,
+   "bytes": 23074
+  },
+  {
+   "address": "0x03f34be1bf910116595db1b11e9d1b2ca5d59659",
+   "calls": 3,
+   "bytes": 1612
+  },
+  {
+   "address": "0x1df43ab501f8b0d604f9a58a41a51744f2f8cd22",
+   "calls": 3,
+   "bytes": 1256
+  },
+  {
+   "address": "0x00000000009e50a7ddb7a7b0e2ee6604fd120e49",
+   "calls": 3,
+   "bytes": 16842
+  },
+  {
+   "address": "0xcf3d89aedd07ee94e5c45037581744e2d9f0b9fc",
+   "calls": 3,
+   "bytes": 8460
+  },
+  {
+   "address": "0xe0f63a424a4439cbe457d80e4f4b51ad25b2c56c",
+   "calls": 3,
+   "bytes": 13914
+  },
+  {
+   "address": "0x6b175474e89094c44da98b954eedeac495271d0f",
+   "calls": 3,
+   "bytes": 7904
+  },
+  {
+   "address": "0x2e5ef97c96d6a44ccb8db9c30f2f5dcec04bb6f9",
+   "calls": 3,
+   "bytes": 2721
+  },
+  {
+   "address": "0x84cc5f0bc0aa4bf47f3f60628c51cb1ab2745572",
+   "calls": 3,
+   "bytes": 24503
+  },
+  {
+   "address": "0xf41b389e0c1950dc0b16c9498eae77131cc08a56",
+   "calls": 3,
+   "bytes": 24568
+  },
+  {
+   "address": "0x63b744d90755bace960aaca6b3f8ee562486db8a",
+   "calls": 3,
+   "bytes": 23
+  },
+  {
+   "address": "0xd2855a11f2bf66b3133b12c44d9d86b68ac54090",
+   "calls": 3,
+   "bytes": 45
+  },
+  {
+   "address": "0xcf5104d094e3864cfcbda43b82e1cefd26a016eb",
+   "calls": 3,
+   "bytes": 2096
+  },
+  {
+   "address": "0xb2089a7069861c8d90c8da3aacab8e9188c0c531",
+   "calls": 3,
+   "bytes": 4166
+  },
+  {
+   "address": "0x681878dc5abaa70d182b3e1c4d6a3fd1e16922c0",
+   "calls": 3,
+   "bytes": 23
+  },
+  {
+   "address": "0xc3d688b66703497daa19211eedff47f25384cdc3",
+   "calls": 3,
+   "bytes": 1878
+  },
+  {
+   "address": "0xd837dfe57425164d7073f02e92f4c7a40f2f5728",
+   "calls": 3,
+   "bytes": 16958
+  },
+  {
+   "address": "0xf57e7e7c23978c3caec3c3548e3d615c346e79ff",
+   "calls": 3,
+   "bytes": 4317
+  },
+  {
+   "address": "0xb3999f658c0391d94a37f7ff328f3fec942bcadc",
+   "calls": 3,
+   "bytes": 9963
+  },
+  {
+   "address": "0x9a74442ad2d0c8c2ca035a6f9b6122a085e72f0f",
+   "calls": 3,
+   "bytes": 1572
+  },
+  {
+   "address": "0x4ccfbf5dda901876ca4415e7cbcbe70349bd216f",
+   "calls": 3,
+   "bytes": 23119
+  },
+  {
+   "address": "0xcdf7028ceab81fa0c6971208e83fa7872994bee5",
+   "calls": 3,
+   "bytes": 9773
+  },
+  {
+   "address": "0x6b7774cb12ed7573a7586e7d0e62a2a563ddd3f0",
+   "calls": 3,
+   "bytes": 5200
+  },
+  {
+   "address": "0x8574b815093d8abfd803dddfb54c3b1293f6c8b9",
+   "calls": 3,
+   "bytes": 22951
+  },
+  {
+   "address": "0xe742f9df04a61ac0a6aea0b87d3c3b96ac6eea88",
+   "calls": 3,
+   "bytes": 176
+  },
+  {
+   "address": "0x5e909707a2c99487d589225e6f3e2ea247e6d909",
+   "calls": 3,
+   "bytes": 23
+  },
+  {
+   "address": "0xc62bde55caab102714c6b9f7e29e05d9237efd83",
+   "calls": 3,
+   "bytes": 1814
+  },
+  {
+   "address": "0x1f2508401eb490fab3afe5c99b11e8347f24c0eb",
+   "calls": 3,
+   "bytes": 23
+  },
+  {
+   "address": "0x00000000008d5f1200332af8a6813cb8377b5bfd",
+   "calls": 3,
+   "bytes": 471
+  },
+  {
+   "address": "0xe343167631d89b6ffc58b88d6b7fb0228795491d",
+   "calls": 3,
+   "bytes": 708
+  },
+  {
+   "address": "0x3ad80458d58fb3a779ba0779f83203a4cf4a49d8",
+   "calls": 3,
+   "bytes": 2227
+  },
+  {
+   "address": "0xe69b0e2a60794fb02e3fbe0cb864c766d50a6247",
+   "calls": 3,
+   "bytes": 22102
+  },
+  {
+   "address": "0x147a429fbd403794587ff971207e684f5e141e7f",
+   "calls": 3,
+   "bytes": 20738
+  },
+  {
+   "address": "0x5de8ab7e27f6e7a1fff3e5b337584aa43961beef",
+   "calls": 3,
+   "bytes": 4727
+  },
+  {
+   "address": "0x3597bfd533a99c9aa083587b074434e61eb0a258",
+   "calls": 3,
+   "bytes": 6023
+  },
+  {
+   "address": "0x000000003d55f1535a0116376858e6008de1435a",
+   "calls": 3,
+   "bytes": 8274
+  },
+  {
+   "address": "0xcd2bdb8af031d29d2bc38ef08b842d31e344384c",
+   "calls": 3,
+   "bytes": 778
+  },
+  {
+   "address": "0x40a6700b99115cda7b12bd0e21db1be8ae524bf2",
+   "calls": 3,
+   "bytes": 778
+  },
+  {
+   "address": "0x75884f3ada15c953529abaac6549d5204135ec36",
+   "calls": 3,
+   "bytes": 778
+  },
+  {
+   "address": "0x3073f7aaa4db83f95e9fff17424f71d4751a3073",
+   "calls": 3,
+   "bytes": 1115
+  },
+  {
+   "address": "0x9205a569b0ff45df1e4f5ae48e21bc7f0656f0bb",
+   "calls": 2,
+   "bytes": 20518
+  },
+  {
+   "address": "0xe206d7b738212264319bda47264cc79b4d227c24",
+   "calls": 2,
+   "bytes": 23
+  },
+  {
+   "address": "0x325b3d2db046d7d487c3c39ba59f0b35706c5335",
+   "calls": 2,
+   "bytes": 23
+  },
+  {
+   "address": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+   "calls": 2,
+   "bytes": 845
+  },
+  {
+   "address": "0xa66b23d9a8a46c284fa5b3f2e2b59eb5cc3817f4",
+   "calls": 2,
+   "bytes": 708
+  },
+  {
+   "address": "0xb222da0f9c22ad2addcb0b0d6b150f398e44157a",
+   "calls": 2,
+   "bytes": 23
+  },
+  {
+   "address": "0x2f42b7d686ca3effc69778b6ed8493a7787b4d6e",
+   "calls": 2,
+   "bytes": 2374
+  },
+  {
+   "address": "0x0cea29b51b5a29089430460c3e4a45c399857ee2",
+   "calls": 2,
+   "bytes": 12962
+  },
+  {
+   "address": "0xd0c4c9386f7509c44987f43136be7d4349ccddc9",
+   "calls": 2,
+   "bytes": 1427
+  },
+  {
+   "address": "0x268e3a8353439ac645b09901d2db2bbbdbfe1f6a",
+   "calls": 2,
+   "bytes": 23
+  },
+  {
+   "address": "0x1776e1f26f98b1a5df9cd347953a26dd3cb46671",
+   "calls": 2,
+   "bytes": 9604
+  },
+  {
+   "address": "0x567e2c6c270815a3acb184cb5af71040e8a623dd",
+   "calls": 2,
+   "bytes": 216
+  },
+  {
+   "address": "0x44a29f2934a55c1ab6e2c2c62dd68c28b695d704",
+   "calls": 2,
+   "bytes": 45
+  },
+  {
+   "address": "0x4fbc3dab5606c0e789701ef2a876f22abc1ec843",
+   "calls": 2,
+   "bytes": 23
+  },
+  {
+   "address": "0x335f4e66b9b61cee5ceade4e727fcec20156b2f0",
+   "calls": 2,
+   "bytes": 7489
+  },
+  {
+   "address": "0xf5b6d32bc75c51318afbb371b9538b8f6dde8d8c",
+   "calls": 2,
+   "bytes": 23
+  },
+  {
+   "address": "0x3cdb41027d61c413e064e84d9c21812b6ef004f1",
+   "calls": 2,
+   "bytes": 13790
+  },
+  {
+   "address": "0xa4d404694b87f9968f14b08a9bba7417564b19c7",
+   "calls": 2,
+   "bytes": 6089
+  },
+  {
+   "address": "0xaaee1a9723aadb7afa2810263653a34ba2c21c7a",
+   "calls": 2,
+   "bytes": 8321
+  },
+  {
+   "address": "0x87cb8c11f8922aac2964537d23065fa33d17a77f",
+   "calls": 2,
+   "bytes": 183
+  },
+  {
+   "address": "0x292fcdd1b104de5a00250febba9bc6a5092a0076",
+   "calls": 2,
+   "bytes": 14654
+  },
+  {
+   "address": "0xf418d37e9dc40cecac0c5a7c7bcf8048ca0de968",
+   "calls": 2,
+   "bytes": 19902
+  },
+  {
+   "address": "0x00000000fd3a7b3fa5bcfa843c648714b11e089b",
+   "calls": 2,
+   "bytes": 23
+  },
+  {
+   "address": "0xde4ee8057785a7e8e800db58f9784845a5c2cbd6",
+   "calls": 2,
+   "bytes": 24064
+  },
+  {
+   "address": "0xb0b2ef168f52f6d1e42f461e11117295ef992daf",
+   "calls": 2,
+   "bytes": 17973
+  },
+  {
+   "address": "0x5597278e3baa59d53e256db5cbabc9b491499ce5",
+   "calls": 2,
+   "bytes": 20238
+  },
+  {
+   "address": "0xdc26b08f0335b68721f64001c38b05d0bc9b539d",
+   "calls": 2,
+   "bytes": 2840
+  },
+  {
+   "address": "0xb62093c8dd041c758b7062f755f4975189f3e0af",
+   "calls": 2,
+   "bytes": 130
+  },
+  {
+   "address": "0x808507121b80c02388fad14726482e061b8da827",
+   "calls": 2,
+   "bytes": 9943
+  },
+  {
+   "address": "0x66638eb3c31605e8e52c0c9f92e9fa1885802157",
+   "calls": 2,
+   "bytes": 365
+  },
+  {
+   "address": "0xf280b16ef293d8e534e370794ef26bf312694126",
+   "calls": 2,
+   "bytes": 6614
+  },
+  {
+   "address": "0xed6f4747544d400f97619d2d8d2996496727712e",
+   "calls": 2,
+   "bytes": 3371
+  },
+  {
+   "address": "0x927ec192fff260fa4f72825ff8bbf5ae5774a7c7",
+   "calls": 2,
+   "bytes": 3063
+  },
+  {
+   "address": "0x000000000004598d17aad017bf0734a364c5588b",
+   "calls": 2,
+   "bytes": 784
+  },
+  {
+   "address": "0xd226997439ecfbeff8e110c8c78c8a7eefd19f89",
+   "calls": 2,
+   "bytes": 23183
+  },
+  {
+   "address": "0xc2276a4a03e7c2e2fa122692b07a870eff43cf51",
+   "calls": 2,
+   "bytes": 45
+  },
+  {
+   "address": "0x50dce7e3b24510ec6ec2f7ad3b2035aa32861aec",
+   "calls": 2,
+   "bytes": 130
+  },
+  {
+   "address": "0x455e53cbb86018ac2b8092fdcd39d8444affc3f6",
+   "calls": 2,
+   "bytes": 8736
+  },
+  {
+   "address": "0xf2e6ed63bb255e51b64337c67fb4898aa979da6b",
+   "calls": 2,
+   "bytes": 170
+  },
+  {
+   "address": "0x699ccf919c1dfdfa4c374292f42cadc9899bf753",
+   "calls": 2,
+   "bytes": 163
+  },
+  {
+   "address": "0x86e4dc95c7fbdbf52e33d563bbdb00823894c287",
+   "calls": 2,
+   "bytes": 1696
+  },
+  {
+   "address": "0x9f293778c23da45eb7126dd4a8cb3923547e0c3d",
+   "calls": 2,
+   "bytes": 13364
+  },
+  {
+   "address": "0x8960c474e26d8c9499163e83724cae836a6aa262",
+   "calls": 2,
+   "bytes": 23
+  },
+  {
+   "address": "0xf454dc8e119ad627a3272aa574dc391ec5be7476",
+   "calls": 2,
+   "bytes": 7520
+  },
+  {
+   "address": "0x6558690b5053a409ebfefbe319f3d0ef725581f4",
+   "calls": 2,
+   "bytes": 130
+  },
+  {
+   "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+   "calls": 2,
+   "bytes": 1035
+  }
+ ]
+}

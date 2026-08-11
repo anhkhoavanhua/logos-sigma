@@ -1,0 +1,39 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║  CDC (chunk theo nội dung) vs KHỐI CỐ ĐỊNH — dữ liệu Ethereum mainnet THẬT   ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+bytecode hợp đồng : 2734757 byte, 383 đối tượng
+calldata giao dịch: 8123805 byte, 16396 đối tượng
+
+Giả thuyết cần kiểm: dedup bytecode yếu (0,57% @64B) LÀ DO lệch khung,
+và chunk theo nội dung sẽ cứu được. Thước đo = BYTE (chunk CDC biến thiên cỡ).
+
+── BYTECODE hợp đồng ──
+   phương pháp             #chunk    cỡ TB #phân biệt byte tiết kiệm        ms
+   cố định 16B           171108       16.0     133944       21.70%      24.0
+   cố định 32B            85645       31.9      76978       10.08%      11.3
+   cố định 64B            42915       63.7      40298        6.05%       6.2
+   cố định 128B           21575      126.8      20387        5.39%       3.8
+   CDC avg 16B                146934       18.6     113328       22.09%      25.6
+   CDC avg 32B                 74851       36.5      65141       12.12%      14.6
+   CDC avg 64B                 38008       72.0      35215        7.07%       7.6
+   CDC avg 128B                18960      144.2      17891        5.56%       4.1
+
+── CALLDATA giao dịch ──
+   phương pháp             #chunk    cỡ TB #phân biệt byte tiết kiệm        ms
+   cố định 16B           514284       15.8     159585       69.25%     770.3
+   cố định 32B           261608       31.1     120935       53.96%     394.9
+   cố định 64B           134337       60.5      82861       38.30%     210.2
+   cố định 128B           68328      118.9      53631       21.29%     111.9
+   CDC avg 16B                268742       30.2     155956       45.84%     423.8
+   CDC avg 32B                141634       57.4     100676       29.13%     230.2
+   CDC avg 64B                 78877      103.0      59842       23.18%     135.6
+   CDC avg 128B                43226      187.9      37548       12.61%      81.9
+
+── PHÉP THỬ ĐỐI CHỨNG: bản sao bị DỊCH KHUNG 1 byte ──
+   cố định 64B : tiết kiệm   0.38%   (lý tưởng ≈50% vì một nửa là bản sao)
+   CDC avg 64B : tiết kiệm  52.17%
+   ⟹ CDC ĐÚNG là thuốc chữa lệch khung — cài đặt hoạt động như thiết kế
+
+── ĐỐI CHỨNG PIGEONHOLE: 4 MiB ngẫu nhiên, CDC avg 64B ⟹ tiết kiệm 0.00%
+   (phải ≈0 — không có occupation lệch thì không có gì thu hoạch)
+

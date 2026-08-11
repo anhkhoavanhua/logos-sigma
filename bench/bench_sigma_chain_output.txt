@@ -1,0 +1,56 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║  LOGOS-SIGMA CHAIN — BENCHMARK C11 trên DỮ LIỆU ETHEREUM MAINNET THẬT   ║
+╚══════════════════════════════════════════════════════════════════════════╝
+code.bin     = 2734757 byte (bytecode hợp đồng thật)
+calldata.bin = 8123805 byte (calldata giao dịch thật)
+
+§1  L3-DEDUP STATE CELL — trạng thái chuỗi trùng lặp bao nhiêu (đo thật)
+    nguồn                    khối       N ô       D ô     N/D tiết kiệm   Simpson  ns/store
+    bytecode hợp đồng         16     170922     140335   1.22x    17.90%     675.3      53.7
+    bytecode hợp đồng         32      85461      81198   1.05x     4.99%   25289.0      40.8
+    bytecode hợp đồng         64      42730      42488   1.01x     0.57%   38977.3      45.0
+    calldata giao dịch           16     507737     196367   2.59x    61.33%      10.3      42.6
+    calldata giao dịch           32     253868     140545   1.81x    44.64%     102.5      40.1
+    calldata giao dịch           64     126934      98489   1.29x    22.41%    1517.8      56.2
+    → H(chữ ký 32B, bytecode) = 16.196 bit, log2(N) = 16.383 bit; chữ ký chiếm 43% chi phí
+
+§5  ĐỐI CHỨNG PIGEONHOLE — dữ liệu NGẪU NHIÊN phải cho lợi thế ×1
+    ngẫu nhiên 4 MiB, khối 32B: N=131072  D=131072  N/D=1.0000x  tiết kiệm=0.00%
+    ⟹ không có occupation lệch thì KHÔNG có gì thu hoạch (trần pigeonhole giữ)
+
+§2  STATE ROOT ĐỒNG CẤU f_A(x)=A·x mod q  (q=3^8, m=100, n=1024)
+    tính lại toàn bộ  :   88083.4 ns/cập nhật
+    tăng dần O(m)     :    1133.9 ns/cập nhật   → NHANH HƠN 77.7x
+    root tăng dần == root tính lại : ĐÚNG BYTE-EXACT ✓  (sau 20000 lần cập nhật)
+    SHA-256 (64B)     :    3272.3 ns/khối; Merkle-20 tầng cập nhật 1 lá ≈ 65445 ns (20 khối)
+    ⟹ f_A tăng dần 57.7x nhanh hơn cập nhật đường Merkle SHA-256 20 tầng
+    ⟹ nhưng băm THÔ f_A chậm hơn SHA-256 1.7x — đánh đổi đã ghi rõ (§8 PROOF)
+
+§3  GIBBS SHARD-ROUTE — trên ĐỘ LỆCH TẢI THẬT (tần suất gọi hợp đồng mainnet)
+    383 hợp đồng thật, tổng 8131 lời gọi; top-10% chiếm 70.66% tải (occupation LỆCH thật)
+    chiến lược           tải max  trung bình          p99 mất cân
+    hash đều (hiện tại)         2587          127         1065    20.363x
+    round-robin                    2550          127         1082    20.071x
+    Gibbs occupation (VMC)         2513          127         1045    19.780x
+    ⟹ makespan (shard nóng nhất quyết định thời gian block): hash 20.36x → Gibbs 19.78x = cải thiện 1.03x
+    ✗ KẾT QUẢ ÂM: định tuyến KHÔNG cứu được. Chẩn đoán: hợp đồng nóng nhất một mình
+      mang 2513/8131 = 30.9% tải — LỚN HƠN tải trung bình mỗi shard (127) 19.8x.
+      Không thuật toán định tuyến nào chia nhỏ được MỘT khoá không chia được (chặn dưới).
+
+§3b ĐƠN VỊ TRẠNG THÁI = Ô (không phải tài khoản) — NL3 độ hạt theo occupation
+    quantum q         #ô     hash max    Gibbs max lý tưởng   Gibbs/lt
+    512               389          611          503          127     3.956x
+    128               414          397          146          127     1.146x
+    32                549          256          147          127     1.157x
+    8                1206          204          140          127     1.101x
+    1                8131          160          133          127     1.047x
+    ⟹ Định tuyến chỉ thắng khi ĐỘ HẠT đủ mịn. Đây là lý do LOGOS-Σ lấy Ô làm
+      đơn vị trạng thái/phí (VMC-16 MODE=L3DEDUP), thay vì tài khoản như EVM.
+
+§4  SÀN SIGMA-MR CHO CALLDATA THẬT (bits = n·H, không phải tuyên bố nén ma thuật)
+    H₀(byte) calldata = 3.9303 bit/byte  ⟹ sàn = 3.81 MB trên 7.75 MB thô = 2.035x
+    tỉ lệ byte 0x00 (đệm ABI 32-byte) = 62.49% — nguồn của độ lệch trên
+    L3-dedup khối 32B (khớp đúng ô ABI): N=253868 → D=140545, tiết kiệm 44.64%
+    ⟹ hai cơ chế ĐỘC LẬP: L2 (entropy 2.035x) và L3 (dedup 1.806x)
+
+Xong. Mọi số trên đo từ dữ liệu Ethereum mainnet thật (xem data/MANIFEST.json).

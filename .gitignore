@@ -1,0 +1,25 @@
+# Dữ liệu thô lấy từ mainnet — tái tạo được bằng data/fetch_eth.py với đúng dải block
+# ghi trong data/MANIFEST.json (kèm sha256 để kiểm chứng byte-exact).
+data/*.bin
+data/*.idx
+data/blocks.jsonl
+
+# Tài liệu tham chiếu của bên thứ ba — tải bằng refs/fetch_refs.sh, không phân phối lại
+refs/*.pdf
+
+# Nhị phân biên dịch
+bench/bench_sigma_chain
+bench/bench_cdc
+bench/bench_da
+*.o
+*.dSYM/
+
+# Ghi chú vận hành riêng tư (chứa chi tiết tài khoản/tên miền)
+web/DEPLOY.md
+
+.DS_Store
+node_modules/
+
+# Chiến lược nội bộ — không thuộc repo giao thức public.
+# Muốn đưa vào: xoá dòng dưới rồi chạy  git add -f marketing/
+marketing/
