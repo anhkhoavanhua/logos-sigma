@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOGOS-Σ — a chain whose unit of state is a cell</title>
+<meta name="description" content="LOGOS-Σ: a blockchain whose unit of state is an occupation cell, not an account. Homomorphic quantum-resistant state root, cell-granular sharding, i-mode × Monternet distribution. Measured on real Ethereum mainnet data — negative results included.">
+<meta property="og:title" content="LOGOS-Σ — the unit of state is a cell, not an account">
+<meta property="og:description" content="Homomorphic state root 68.6× · cell-granular sharding 19.45× makespan · measured on real Ethereum mainnet data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://logossigma.com">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230d1014'/><text x='50' y='50' font-size='72' font-family='monospace' fill='%23f0a63c' text-anchor='middle' dominant-baseline='central'>Σ</text></svg>">
+<style>
+/* ── full token system on :root (light) ─────────────────────────── */
+:root{
+  --bg:#f2f3f5;          /* cool paper, biased blue rather than neutral grey */
+  --panel:#ffffff;
+  --sunk:#e9ecf0;
+  --ink:#14171c;
+  --muted:#5b6572;
+  --line:#d5dbe3;
+  --hair:#e4e8ee;
+  --signal:#8a5000;      /* sodium-lamp amber — ONLY for measured numbers */
+  --neg:#8f3a2e;         /* clay red — the dedicated channel for negative results */
+  --ok:#1f6b52;
+
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+
+  --rail:104px;
+  --measure:68ch;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1014; --panel:#141920; --sunk:#10151b; --ink:#e6eaf0; --muted:#8d97a5;
+    --line:#232a34; --hair:#1c222b; --signal:#f0a63c; --neg:#e07a62; --ok:#63c4a1;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1014; --panel:#141920; --sunk:#10151b; --ink:#e6eaf0; --muted:#8d97a5;
+  --line:#232a34; --hair:#1c222b; --signal:#f0a63c; --neg:#e07a62; --ok:#63c4a1;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.62;
+  -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+}
+a{color:var(--ink); text-underline-offset:3px; text-decoration-color:var(--line)}
+a:hover{text-decoration-color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal); outline-offset:3px; border-radius:2px}
+
+/* ── frame: measurement rail on the left ────────────────────────── */
+.shell{max-width:1120px; margin:0 auto; padding:0 20px}
+.row{display:grid; grid-template-columns:1fr; gap:0}
+@media(min-width:900px){
+  .row{grid-template-columns:var(--rail) minmax(0,1fr); column-gap:36px}
+}
+.rail{display:none}
+@media(min-width:900px){
+  .rail{
+    display:block; position:sticky; top:0; align-self:start; padding-top:44px;
+    border-right:1px solid var(--hair); min-height:100%;
+    font-family:var(--mono); font-size:11px; line-height:1.5;
+    letter-spacing:.06em; text-transform:uppercase; color:var(--muted);
+  }
+  .rail b{display:block; color:var(--ink); font-weight:600; letter-spacing:.04em}
+  .rail .z{margin-top:14px; text-transform:none; letter-spacing:0; color:var(--muted); opacity:.75}
+}
+.body{padding:44px 0 0; min-width:0}
+
+/* ── labels and headings ────────────────────────────────────────── */
+.label{
+  font-family:var(--mono); font-size:11px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--muted); margin:0 0 12px;
+}
+h1,h2,h3{font-family:var(--mono); font-weight:600; letter-spacing:-.015em; text-wrap:balance; margin:0}
+h1{font-size:clamp(25px,4.1vw,40px); line-height:1.16}
+h2{font-size:clamp(19px,2.6vw,25px); line-height:1.24; margin-bottom:10px}
+h3{font-size:15px; letter-spacing:0; margin-bottom:6px}
+p{max-width:var(--measure)}
+.lead{color:var(--muted); font-size:17px; margin:16px 0 0}
+strong{font-weight:600}
+
+section{padding:52px 0; border-top:1px solid var(--hair)}
+section:first-of-type{border-top:0}
+.stack{display:flex; flex-direction:column; gap:20px}
+
+/* ── HERO: the readout is the subject, not a slogan ─────────────── */
+.hero{padding:8px 0 52px}
+.hero .mark{
+  font-family:var(--mono); font-size:13px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--signal); margin-bottom:22px;
+}
+.hero h1 em{font-style:normal; color:var(--signal)}
+.readout{
+  margin-top:34px; border:1px solid var(--line); border-radius:3px; background:var(--panel);
+  overflow:hidden;
+}
+.readout .cap{
+  display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:space-between;
+  padding:11px 16px; border-bottom:1px solid var(--hair); background:var(--sunk);
+  font-family:var(--mono); font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted);
+}
+.dials{display:grid; grid-template-columns:1fr}
+@media(min-width:680px){.dials{grid-template-columns:repeat(3,1fr)}}
+.dial{padding:22px 16px; border-top:1px solid var(--hair)}
+@media(min-width:680px){
+  .dial{border-top:0; border-left:1px solid var(--hair)}
+  .dial:first-child{border-left:0}
+}
+.dial .v{font-family:var(--mono); font-size:clamp(28px,4.6vw,38px); line-height:1; color:var(--signal); letter-spacing:-.02em}
+.dial .u{font-family:var(--mono); font-size:12px; color:var(--muted); margin-top:8px; letter-spacing:.04em}
+.dial p{font-size:13.5px; color:var(--muted); margin:10px 0 0; line-height:1.5}
+
+/* ── tables ─────────────────────────────────────────────────────── */
+.tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:3px; background:var(--panel)}
+table{width:100%; border-collapse:collapse; font-size:14px}
+th,td{padding:10px 14px; text-align:left; white-space:nowrap; border-bottom:1px solid var(--hair)}
+th{font-family:var(--mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); background:var(--sunk)}
+tbody tr:last-child td{border-bottom:0}
+td.m{font-family:var(--mono); color:var(--signal)}
+td.bad{font-family:var(--mono); color:var(--neg)}
+td.dim{color:var(--muted)}
+tr.mark td{background:var(--sunk)}
+
+pre{
+  margin:0; padding:16px; overflow-x:auto; background:var(--panel);
+  border:1px solid var(--line); border-radius:3px;
+  font-family:var(--mono); font-size:12.5px; line-height:1.62; color:var(--ink);
+}
+code{font-family:var(--mono); font-size:.92em}
+
+/* ── the dedicated channel for NEGATIVE RESULTS ─────────────────── */
+.neg{border-left:2px solid var(--neg); padding:2px 0 2px 18px}
+.neg .tag{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--neg); display:block; margin-bottom:6px;
+}
+.neg p{margin:0; color:var(--muted); font-size:14.5px}
+.neg p+p{margin-top:8px}
+.ctrl{border-left:2px solid var(--line); padding:2px 0 2px 18px}
+.ctrl .tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.11em; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:6px}
+.ctrl p{margin:0; color:var(--muted); font-size:14.5px}
+
+/* ── cards ──────────────────────────────────────────────────────── */
+.cards{display:grid; grid-template-columns:1fr; gap:1px; background:var(--hair); border:1px solid var(--line); border-radius:3px; overflow:hidden}
+@media(min-width:680px){.cards.two{grid-template-columns:1fr 1fr}}
+@media(min-width:820px){.cards.three{grid-template-columns:repeat(3,1fr)}}
+.cards>div{background:var(--panel); padding:20px}
+.cards p{margin:0; color:var(--muted); font-size:14.5px; max-width:none}
+.cards p+p{margin-top:9px}
+.src{font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:.04em; display:block; margin-bottom:8px}
+
+.status td:first-child{font-family:var(--mono); width:1%}
+footer{border-top:1px solid var(--hair); padding:34px 0 60px; color:var(--muted); font-size:13.5px}
+footer p{max-width:var(--measure)}
+</style>
+</head>
+<body>
+<div class="shell"><div class="row">
+
+<aside class="rail" aria-hidden="true">
+  <b>LOGOS-Σ</b>
+  devnet<br>2026
+  <div class="z">Z(β)=Σe<sup>−βE</sup><br>p=e<sup>−βE</sup>/Z<br>H=−∂lnZ/∂β<br>D=1/Σp²<br>b∝2<sup>H</sup></div>
+</aside>
+
+<main class="body">
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="mark">Σ &nbsp;logossigma.com</div>
+  <h1>Every chain uses the <em>account</em> as its unit of state.<br>That is a granularity error.</h1>
+  <p class="lead">
+    LOGOS-Σ uses an <strong>occupation cell</strong> instead. Three things still treated as separate unsolved
+    problems — state bloat, hot shards, expensive state-root updates — turn out to be three consequences of
+    that one choice, and three measurable quantities of the same partition function.
+  </p>
+
+  <div class="readout">
+    <div class="cap">
+      <span>Measured on Ethereum mainnet · blocks 25 730 163 – 25 730 222</span>
+      <span>16 396 txs · 383 contracts · C11 −O2</span>
+    </div>
+    <div class="dials">
+      <div class="dial">
+        <div class="v">68.6×</div>
+        <div class="u">state-root update</div>
+        <p>versus a twenty-level Merkle SHA-256 path — and byte-exact after 20 000 consecutive updates.</p>
+      </div>
+      <div class="dial">
+        <div class="v">19.45×</div>
+        <div class="u">shard makespan</div>
+        <p>cell-granular sharding with Gibbs routing, against account plus uniform hash as deployed today.</p>
+      </div>
+      <div class="dial">
+        <div class="v">61.33 %</div>
+        <div class="u">cells saved · calldata</div>
+        <p>with a measured cause rather than an assumption: 62.49 % of calldata bytes are ABI padding <code>0x00</code>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 1 ══ -->
+<section>
+  <p class="label">01 · Diagnosis</p>
+  <h2>Three symptoms, one cause</h2>
+  <p class="lead" style="margin-bottom:24px">They are not independent. They all follow from picking the wrong unit of storage.</p>
+  <div class="cards three">
+    <div>
+      <span class="src">state bloat</span>
+      <p>Redundancy <em>between</em> accounts is never merged, because the account is the unit. Two identical contracts still occupy space twice.</p>
+    </div>
+    <div>
+      <span class="src">hot shards</span>
+      <p>All sharding splits by address. One hot contract locks an entire shard — and no routing algorithm can split an indivisible key.</p>
+    </div>
+    <div>
+      <span class="src">expensive root updates</span>
+      <p>Every write rehashes roughly twenty Merkle levels, because the hash function is <em>deliberately</em> nonlinear. That is a theorem, not an engineering choice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 2 ══ -->
+<section>
+  <p class="label">02 · Measurement · sharding</p>
+  <h2>One algorithm, two granularities</h2>
+  <p class="lead" style="margin-bottom:24px">
+    Routing 8 131 real contract calls onto 64 shards. The top 10 % of contracts carry 70.66 % of the load —
+    real skew, not constructed.
+  </p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Unit</th><th>Routing</th><th>Hottest shard load</th><th>vs ideal</th></tr></thead>
+      <tbody>
+        <tr><td class="dim">account</td><td class="dim">uniform hash — the status quo</td><td class="m">2 587</td><td class="bad">20.36×</td></tr>
+        <tr><td class="dim">account</td><td class="dim">Gibbs occupation</td><td class="m">2 513</td><td class="bad">19.78×</td></tr>
+        <tr><td>cell</td><td class="dim">uniform hash</td><td class="m">160</td><td class="m">1.26×</td></tr>
+        <tr class="mark"><td><strong>cell</strong></td><td><strong>Gibbs occupation</strong></td><td class="m">133</td><td class="m">1.047×</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="stack" style="margin-top:24px">
+    <div class="neg">
+      <span class="tag">Negative result — published as measured</span>
+      <p>Smart routing at account granularity bought <strong>1.03×</strong>, which is nothing. We keep that number
+        because it is the valuable part: the single hottest contract alone carries 30.9 % of the load, that is 19.8 times
+        the average per-shard load. No algorithm can subdivide an indivisible key — this is a lower bound, not a defect
+        in the implementation.</p>
+      <p>The broader consequence: every "smarter sharding" claim made by an account-based chain runs into exactly
+        this same wall.</p>
+    </div>
+    <p style="color:var(--muted);font-size:15px">
+      Change the unit to a cell and the same algorithm pulls 20.36× down to 1.047× of ideal. The 19.45× decomposes
+      honestly: <strong>16.2× comes from the granularity change and only 1.20× from Gibbs routing</strong>.
+      Anyone selling this architecture on the phrase "smarter routing" is selling the wrong part — and our own
+      specification forbids attributing the gain that way. It is also why another chain cannot copy this
+      without replacing its state model.
+    </p>
+  </div>
+</section>
+
+<!-- ══ 3 ══ -->
+<section>
+  <p class="label">03 · Measurement · state commitment</p>
+  <h2>A state root you can add to</h2>
+  <pre>root = f_A(x) = A · x  mod q            q = 3⁸,  m = 100,  n = 1024
+
+one cell changes:   f_A(x + Δ·e_j) = f_A(x) + Δ·A[:,j]      ⟹ O(m), not O(log N) hashes
+
+  full recompute of the root         63 813.2 ns
+  incremental update, O(m)              846.4 ns        →  75.4×
+  Merkle SHA-256 path, 20 levels     ≈ 58 090   ns        →  68.6×
+  incremental root == recomputed root                     →  byte-exact, 20 000 updates</pre>
+
+  <p style="margin-top:22px;color:var(--muted);font-size:15px">
+    This is not an optimisation. It is a property the SHA family <strong>provably cannot have</strong>.
+    A hash that is both homomorphic and compressing on a full group has a nontrivial subgroup as its kernel,
+    and collisions fall straight out of Gaussian elimination. <code>f_A</code> escapes that theorem because its
+    hash domain is the <em>short</em> set {0,1,2}ⁿ, which is not a subgroup — so any valid collision must be a short
+    kernel vector, that is, an instance of SIS. Its one-wayness reduces to worst-case SVP (Ajtai, 1996), making it
+    quantum-resistant under a stated assumption rather than only through Grover-√.
+  </p>
+
+  <div class="neg" style="margin-top:20px">
+    <span class="tag">The trade-off, stated</span>
+    <p>Raw hashing with <code>f_A</code> is <strong>1.4× slower than SHA-256</strong>. What you gain is incremental
+      update, a formal security reduction, and commitment aggregation by addition — not throughput.</p>
+  </div>
+</section>
+
+<!-- ══ 4 ══ -->
+<section>
+  <p class="label">04 · Measurement · state dedup</p>
+  <h2>How redundant chain state actually is</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Source — real mainnet</th><th>Block</th><th>N cells</th><th>D cells</th><th>N/D</th><th>Saved</th></tr></thead>
+      <tbody>
+        <tr><td>transaction calldata</td><td class="dim">16 B</td><td class="dim">507 737</td><td class="dim">196 367</td><td class="m">2.59×</td><td class="m">61.33 %</td></tr>
+        <tr><td>transaction calldata</td><td class="dim">32 B</td><td class="dim">253 868</td><td class="dim">140 545</td><td class="m">1.81×</td><td class="m">44.64 %</td></tr>
+        <tr><td>contract bytecode</td><td class="dim">16 B</td><td class="dim">—</td><td class="dim">—</td><td class="dim">byte metric</td><td class="m">21.70 %</td></tr>
+        <tr><td>contract bytecode</td><td class="dim">64 B</td><td class="dim">—</td><td class="dim">—</td><td class="dim">byte metric</td><td class="bad">6.05 %</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="stack" style="margin-top:24px">
+    <div class="neg">
+      <span class="tag">Correction — a number we published was wrong</span>
+      <p>An earlier version of this page reported <strong>0.57 %</strong> for bytecode at 64 B. That figure was an
+        artefact of our own benchmark, which chunked across the concatenated buffer of 383 contracts and so manufactured
+        frame misalignment at every contract boundary. Chunking per object — the correct model of chain state — gives
+        <strong>6.05 %</strong> at 64 B and 21.70 % at 16 B.</p>
+      <p>The correction makes our number look better, which is exactly why it is stated here rather than quietly applied.</p>
+    </div>
+
+    <div class="neg">
+      <span class="tag">Refuted hypothesis — our own</span>
+      <p>We wrote that weak bytecode dedup was caused by frame misalignment, and that content-defined chunking
+        (Rabin/CDC) would fix it. We then measured it. A control test confirms the CDC implementation works:
+        on a deliberately shifted copy, fixed blocks recover <strong>0.38 %</strong> while CDC recovers
+        <strong>52.17 %</strong>.</p>
+      <p>But on real bytecode CDC moves 6.05 % only to <strong>7.07 %</strong>. So the hypothesis is <strong>wrong</strong>:
+        the 383 hottest mainnet contracts are simply distinct. EIP-1167 proxies are 45 bytes and rarely sit in the
+        hot-call set. The bytecode figure stays low, in this and every other document.</p>
+      <p>A second surprise came with it: on calldata, <strong>fixed chunking beats CDC by 1.65×</strong>
+        (38.30 % against 23.18 %), because calldata has a genuine 32-byte ABI frame that CDC deliberately breaks.
+        The design rule that follows — <em>align to the frame when there is one; use CDC only when there is not</em> —
+        is now a normative clause in the specification.</p>
+    </div>
+    <div class="ctrl">
+      <span class="tag">Mandatory control</span>
+      <p>4 MiB of random data at 32 B blocks: N = 131 072 → D = 131 072, saving <strong>0.00 %</strong>.
+        No layer here creates bytes from nothing — all of it harvests redundancy already present in chain data.
+        Shannon's bound and the pigeonhole limit hold.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 5 ══ -->
+<section>
+  <p class="label">05 · Devnet</p>
+  <h2>Four validators, actually running</h2>
+  <p class="lead" style="margin-bottom:22px">
+    Four separate processes over real HTTP, three-phase consensus in the Tendermint/HotStuff style under f &lt; n/3 —
+    the safety part is not reinvented. Only leader selection and block sizing change with occupation.
+  </p>
+  <pre>T1  consensus     4 nodes at the same height, SAME state root            PASS
+T2  commitment    incremental root == recomputed root, byte-exact       PASS
+T3  dedup         1 200 cell writes → 302 cells  (3.97×, 74.83 % saved) PASS
+T4  fault         kill 1 of 4 (f=1 &lt; n/3) → the chain keeps committing  PASS</pre>
+  <div class="ctrl" style="margin-top:20px">
+    <span class="tag">Scope of T3</span>
+    <p>The T3 load is devnet traffic we generated, shaped like real calldata. It demonstrates the <em>mechanism</em>;
+      the market measurement is section 04, on mainnet data.</p>
+  </div>
+</section>
+
+<!-- ══ 6 ══ -->
+<section>
+  <p class="label">06 · Architecture</p>
+  <h2>One partition function generates the stack</h2>
+  <pre>p_i = e^{−βE_i}/Z         occupation of a cell
+H   = −∂lnZ/∂β            ⟹  floor on state size                    (layer L2)
+D   = 1/Σp_i²             ⟹  effective cells after dedup            (layer L3)
+V   = ∂²lnZ/∂β²           ⟹  block sizing R(n,ε), not an asymptotic floor
+NL1 p(cell) ∝ e^{−β·load} ⟹  shard routing and leader selection
+NL3 b ∝ 2^H               ⟹  GRANULARITY of a cell                  ← the crux</pre>
+
+  <div class="cards two" style="margin-top:24px">
+    <div>
+      <span class="src">L1 · ΣCell</span>
+      <p>State is a set of content-addressed cells. Accounts own no bytes, only references. A duplicate write costs no
+        new cell. Fees are charged per <em>cell touched</em>, not per guessed gas limit.</p>
+    </div>
+    <div>
+      <span class="src">Consensus · OG-BFT</span>
+      <p>A three-phase backbone, safe under f &lt; n/3. Leaders are drawn with <code>p(v) ∝ e^{−β·load}</code> rather than
+        uniformly, because an overloaded leader is where the p99 tail comes from.</p>
+    </div>
+    <div>
+      <span class="src">L2 · VMC-Cell rollup</span>
+      <p>N virtual cells on one machine, coordinating through shared memory instead of the network. Because the commitment
+        is homomorphic, <strong>aggregating N rollups is one vector addition</strong> — no recursive proving.</p>
+    </div>
+    <div>
+      <span class="src">Execution · ΣVM</span>
+      <p>The VMC-16 machine: a four-nibble instruction word where the five virtualisation layers are <em>addressing modes</em>
+        rather than operating-system services, and authority is an <em>operand</em> rather than file metadata.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:34px 0 12px;font-size:19px">Data availability: built on LeanDA, not on our own commitment</h3>
+  <p style="color:var(--muted);font-size:15px;margin-bottom:18px">
+    Our specification states plainly that <code>f_A</code> gives no succinct membership proofs — a gap we declared
+    before we knew of <a href="https://ethresear.ch/t/leanda-design-and-benchmark/25642">LeanDA</a>, which fills exactly
+    that gap: Reed-Solomon at rate ½ over KoalaBear, Merkle/Poseidon cell commitments, and a STARK proving the committed
+    object is a valid codeword. The two do not replace each other — <code>f_A</code> commits to live state and updates in
+    Θ(m); LeanDA commits to an immutable blob and can open a position. What they share is the threat model. Pairing a
+    lattice state root with a KZG-based DA layer would be incoherent: an attacker with a quantum computer simply walks
+    through the weaker door.
+  </p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Dedup granularity on real calldata</th><th>Bytes remaining</th><th>Gain</th></tr></thead>
+      <tbody>
+        <tr class="mark"><td><strong>32 B — the real ABI frame</strong></td><td class="dim">3 652.6 KiB</td><td class="m">2.172×</td></tr>
+        <tr><td>64 B</td><td class="dim">4 895.0 KiB</td><td class="m">1.621×</td></tr>
+        <tr><td>256 B — LeanDA's cell grid</td><td class="dim">6 972.7 KiB</td><td class="bad">1.138×</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="color:var(--muted);font-size:15px;margin-top:16px">
+    This is where our Theorem 6 earns its place: deduplicate at the payload layer on the data's natural frame,
+    <em>before</em> the cell grid and the erasure code — never after, since erasure-coded data is near-random and
+    our own control test says dedup then returns exactly 1×. Doing it in the wrong order costs 1.9× of the gain.
+    Projected against LeanDA's <em>published</em> 907.38 KiB/s proving throughput, 2.172× fewer bytes to prove is
+    about 4.72 s of proving saved over this 60-block window.
+  </p>
+  <div class="neg" style="margin-top:20px">
+    <span class="tag">What that projection is not</span>
+    <p>We have not run LeanVM. That figure is arithmetic over throughput <em>they</em> published, and it assumes
+      throughput scales linearly with payload — which their own post contradicts, since they report proving-time
+      cliffs at powers of two.</p>
+    <p>Real rollups also compress blobs before posting, so a measurement on raw L1 calldata is an <strong>upper
+      bound</strong> on the gain, not the gain. And deduplicating across blobs needs shared state that neither
+      system has today. That is unbuilt work, not a feature.</p>
+  </div>
+</section>
+
+<!-- ══ 7 ══ -->
+<section>
+  <p class="label">07 · Distribution</p>
+  <h2>The first problem of a new L1 is not TPS. It is that nobody uses it.</h2>
+  <p class="lead" style="margin-bottom:24px">
+    The standard answer is grants and airdrops — a positive acquisition cost that stops working the moment the money
+    stops. Exactly <em>two</em> systems in history reached hundreds of millions of users at near-zero acquisition cost.
+    LOGOS-Σ puts both in the protocol layer rather than the marketing layer.
+  </p>
+  <div class="cards two">
+    <div>
+      <span class="src">VMC-IMODE · pull axis — i-mode, NTT DoCoMo, 1999</span>
+      <p><strong>ΣMenu:</strong> an on-chain dApp registry ranked by occupation, with a 9 % protocol fee on dApp revenue
+        in place of volatile gas.</p>
+      <p>Measured on 250 839 real human comments: the top <strong>10.42 %</strong> of channels cover 80 % of engagement —
+        almost exactly DoCoMo's 10.71 % curated menu ratio from 1999.</p>
+    </div>
+    <div>
+      <span class="src">VMC-MONTERNET · push axis — 移动梦网, China Mobile, 2000</span>
+      <p><strong>ΣPush:</strong> messaging rights issued through a token bucket, with quota allocated <em>by occupation
+        rather than equally</em>, and 85:15 revenue share to developers.</p>
+      <p>Measured: equal splitting drops 68.70 % of the hottest provider's traffic; occupation-weighted splitting cuts
+        total drop by 1.95×.</p>
+    </div>
+  </div>
+  <div class="ctrl" style="margin-top:20px">
+    <span class="tag">The quota paradox, stated up front</span>
+    <p>When occupation is <strong>uniform</strong>, all three quota schemes tie (≈1×). ΣPush only pays off under genuine
+      skew. The pigeonhole bound asserts itself here as it does at every other layer of this system.</p>
+  </div>
+</section>
+
+<!-- ══ 8 ══ -->
+<section>
+  <p class="label">08 · Project status</p>
+  <h2>What exists and what does not</h2>
+  <p class="lead" style="margin-bottom:24px">
+    This is an architecture, a benchmark on real data, and a working devnet. <strong>It is not a mainnet.</strong>
+  </p>
+  <div class="tablewrap">
+    <table class="status">
+      <thead><tr><th></th><th>Item</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="m">✓</td><td>C11 benchmark on real Ethereum state and calldata</td><td class="dim">done</td></tr>
+        <tr><td class="m">✓</td><td>Homomorphic state root, byte-exact</td><td class="dim">done</td></tr>
+        <tr><td class="m">✓</td><td>Cell-granular sharding with Gibbs routing, on real load</td><td class="dim">done — routing simulation</td></tr>
+        <tr><td class="m">✓</td><td>Four-validator devnet, fault tolerance at f = 1</td><td class="dim">done</td></tr>
+        <tr><td class="m">✓</td><td>Content-defined chunking (Rabin/CDC) for bytecode</td><td class="dim">measured — hypothesis refuted</td></tr>
+        <tr><td class="m">✓</td><td>Normative specification and analytic proofs</td><td class="dim">draft v0.1</td></tr>
+        <tr><td class="bad">○</td><td>OG-BFT across n real machines, real TPS and finality</td><td class="bad">not yet — 19.45× is not a TPS figure</td></tr>
+        <tr><td class="bad">○</td><td>f_A parameters through an official lattice-estimator run</td><td class="bad">required before mainnet</td></tr>
+        <tr><td class="bad">○</td><td>Independent cryptographic audit · incentivised testnet</td><td class="bad">not yet</td></tr>
+        <tr><td class="bad">○</td><td>Legal opinion on token issuance per jurisdiction</td><td class="bad">not yet</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="neg" style="margin-top:22px">
+    <span class="tag">Not an investment offer</span>
+    <p>There is no mainnet, no circulating coin, no sale of any kind, no audit and no legal opinion. Token issuance is a
+      regulated activity in many jurisdictions. This page is a technical document, and what it is asking for is
+      reviewers rather than investors.</p>
+  </div>
+</section>
+
+<footer>
+  <p><strong>LOGOS-Σ</strong> &nbsp;·&nbsp; logossigma.com &nbsp;·&nbsp; © 2026 Hua Van Anh Khoa</p>
+  <p style="margin-top:10px">
+    Foundation: the VMC architecture family (occupation / SIGMA-MR) and the LOGOS-Σ3 one-way function reducing to SIS–SVP.
+    References read: Nakamoto 2008 · Ethereum Yellow Paper · HotStuff · Tendermint · Algorand · Casper FFG ·
+    Verkle · Ajtai 1996 and SWIFFT.
+  </p>
+</footer>
+
+</main>
+</div></div>
+</body>
+</html>
