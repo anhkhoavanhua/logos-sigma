@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOGOS-Σ — Whitepaper v0.1</title>
+<style>
+@page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+:root{
+  --ink:#16181c; --muted:#585f6b; --rule:#d6dae1; --accent:#8a5000; --sunk:#f4f6f8;
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --mono: ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0 auto; max-width:47em; padding:28px 24px 60px;
+  font-family:var(--serif); font-size:10.6pt; line-height:1.55; color:var(--ink);
+  background:#fff; font-variant-numeric:tabular-nums;
+  -webkit-font-smoothing:antialiased;
+}
+.title{font-size:20pt; line-height:1.2; margin:0 0 6px; font-weight:600; text-wrap:balance}
+.byline{color:var(--muted); font-size:10pt; margin:0 0 4px}
+.byline a{color:var(--muted)}
+.ver{color:var(--muted); font-size:9.5pt; margin:0 0 26px}
+h2{font-size:13pt; margin:26px 0 8px; font-weight:600; break-after:avoid; text-wrap:balance}
+h3{font-size:11pt; margin:18px 0 6px; font-weight:600; break-after:avoid}
+h2+p,h3+p{margin-top:0}
+p{margin:0 0 9px; text-align:justify; hyphens:auto}
+a{color:var(--ink); text-decoration-color:var(--rule); text-underline-offset:2px}
+strong{font-weight:650}
+code{font-family:var(--mono); font-size:.87em; background:var(--sunk); padding:.5px 3px; border-radius:2px}
+pre{
+  font-family:var(--mono); font-size:8.6pt; line-height:1.5; background:var(--sunk);
+  border:1px solid var(--rule); border-radius:3px; padding:9px 11px; margin:0 0 11px;
+  overflow-x:auto; break-inside:avoid;
+}
+pre code{background:none; padding:0; font-size:inherit}
+blockquote{
+  margin:0 0 11px; padding:2px 0 2px 13px; border-left:2px solid var(--accent);
+  color:var(--muted); font-size:9.8pt;
+}
+blockquote p{margin:0 0 5px}
+ul,ol{margin:0 0 10px; padding-left:20px}
+li{margin:0 0 3px}
+hr{border:0; border-top:1px solid var(--rule); margin:20px 0}
+table{width:100%; border-collapse:collapse; font-size:9pt; margin:0 0 12px; break-inside:avoid;
+      font-family:var(--mono)}
+th,td{border-bottom:1px solid var(--rule); padding:4.5px 7px; text-align:left; vertical-align:top}
+th{background:var(--sunk); font-weight:600; font-size:8.2pt; letter-spacing:.02em;
+   text-transform:uppercase; color:var(--muted)}
+tbody tr:last-child td{border-bottom:1px solid var(--rule)}
+.abstract{background:var(--sunk); border:1px solid var(--rule); border-radius:3px;
+          padding:13px 15px; margin:0 0 20px; font-size:9.9pt}
+.abstract h2{margin-top:0; font-size:10.5pt}
+.footer{margin-top:26px; padding-top:11px; border-top:1px solid var(--rule);
+        color:var(--muted); font-size:8.8pt}
+@media print{
+  body{padding:0; max-width:none}
+  a{text-decoration:none}
+  .noprint{display:none}
+}
+.noprint{background:#fffbe9; border:1px solid #e6d9a8; border-radius:4px;
+         padding:9px 12px; margin:0 0 22px; font-size:9pt; color:#6b5a20;
+         font-family:-apple-system,system-ui,sans-serif}
+</style></head>
+<body><div class="noprint">Bản dựng để in. Mở file này trong trình duyệt rồi <strong>⌘P → Save as PDF</strong> (bật “Print backgrounds”). Khối này không xuất hiện trong PDF.</div>
+<h1 class="title">LOGOS-Σ: A Blockchain Whose Unit of State Is an Occupation Cell</h1>
+<p><strong>Hua Van Anh Khoa</strong> <code>logossigma.com</code> · <code>github.com/anhkhoavanhua/logos-sigma</code> Version 0.1 — August 2026</p>
+<hr>
+<div class="abstract"><h2>Abstract</h2>
+<p>Every blockchain in production uses the account (or the UTXO) as its unit of state. We argue this is a granularity error, and that three problems commonly treated as separate and unsolved — state bloat, hot shards, and the cost of updating the state root — are three consequences of that single choice.</p>
+<p>LOGOS-Σ replaces the account with a content-addressed <strong>occupation cell</strong> as the unit of state, of fees, and of sharding. We give six theorems relating the design to a single partition function, and we measure each of them on <strong>real Ethereum mainnet data</strong> (blocks 25 730 163–25 730 222; 16 396 transactions; 383 contracts). Three results are load-bearing:</p>
+<ol><li><strong>A lower bound that kills routing.</strong> For indivisible keys, makespan is bounded below by <code>V·p_max</code></li></ol>
+<p>   independent of algorithm. On real mainnet load <code>p_max = 0.3091</code>, giving <code>19.78×</code>. Gibbs routing    <em>attains</em> that bound — it is optimal and still buys only <code>1.03×</code> over uniform hashing. Only changing    the unit escapes. At cell granularity the same algorithm reaches <code>1.047×</code> of ideal, a <code>19.45×</code>    makespan improvement that decomposes as <strong>16.2× from granularity and 1.20× from routing</strong>.</p>
+<ol><li><strong>A state root that can be added to.</strong> The commitment <code>f_A(x) = A·x mod q</code> is a module homomorphism,</li></ol>
+<p>   so a single-cell change costs <code>Θ(m)</code> independent of state size: measured <code>75.4×</code> faster than    recomputation and <code>68.6×</code> faster than a twenty-level Merkle SHA-256 path, byte-exact over 20 000    consecutive updates. Its one-wayness reduces to worst-case SVP (Ajtai 1996). We prove SHA-family    hashes <em>cannot</em> have this property: a compressing homomorphism on a full group has collisions    obtainable by Gaussian elimination.</p>
+<ol><li><strong>Redundancy that is real and bounded.</strong> Cell dedup saves <code>61.33 %</code> on real calldata at 16 B blocks,</li></ol>
+<p>   with a measured cause (62.49 % of calldata bytes are ABI padding <code>0x00</code>). On 4 MiB of random data the    same mechanism saves exactly <code>0.00 %</code>.</p>
+<p>We also publish two negative results that contradict our own earlier claims, and one correction to a number we had already released. A four-validator devnet passes four conformance tests including fault tolerance at <code>f = 1</code>.</p>
+<p><strong>This is not a mainnet.</strong> There is no circulating coin, no sale, no audit, and no legal opinion. The paper asks for reviewers, not investors.</p>
+</div><h2>1. Introduction</h2>
+<h3>1.1 Three symptoms</h3>
+<p>State bloat is the observation that chain state grows without bound; Ethereum has deferred state expiry for years. Hot shards is the observation that every sharding proposal splits by address, so a single popular contract saturates one shard. Expensive root updates is the observation that each write rehashes roughly twenty Merkle levels.</p>
+<p>These are treated as three research programmes. We claim they are one.</p>
+<h3>1.2 The granularity thesis</h3>
+<p>If the account is the unit of storage, then redundancy <em>between</em> accounts can never be merged: two byte-identical contracts occupy space twice by construction. If the account is the unit of sharding, then a hot contract is an indivisible key and no scheduler can split it. If the commitment is a Merkle tree over accounts, then the hash must be nonlinear to resist collisions, and a nonlinear hash cannot be updated incrementally.</p>
+<p>Change the unit and all three constraints move at once. That is the whole argument, and the rest of this paper is an attempt to falsify it with measurement.</p>
+<h3>1.3 What is new and what is not</h3>
+<p>Almost every component here is borrowed. Three-phase BFT is HotStuff and Tendermint. Content addressing is Merkle, Venti and ZFS. Homomorphic hashing from lattices is Ajtai and SWIFFT. Capability-as-operand is Dennis–Van Horn, 1966. The curated menu is i-mode, 1999; carrier revenue sharing is Monternet, 2000.</p>
+<p>What is new is the choice to make the occupation cell the unit of state in a chain, the replacement of the Merkle root with an additive lattice commitment, and the placement of the two distribution models in the protocol layer. The measurements are new. So is the decomposition in §4.4, which tells you that most of the advantage comes from the boring half of the design.</p>
+<hr>
+<h2>2. Preliminaries: one partition function</h2>
+<p>Let states <code>i</code> carry a cost <code>E_i</code> — load, code length, access frequency. Define</p>
+<pre><code>  Z(β) = Σ_i e^{−βE_i}          p_i = e^{−βE_i}/Z
+  ⟨E⟩  = −∂ln Z/∂β              V = ∂²ln Z/∂β²</code></pre>
+<p>Layers of the chain are derivatives or limits of this single object:</p>
+<table><thead><tr><th>Layer</th><th>Quantity</th><th>As a property of <code>ln Z</code></th></tr></thead><tbody><tr><td>State size (L2)</td><td><code>H = −Σ p log p</code></td><td><code>−∂ln Z/∂β</code> at <code>β=1</code>, <code>E_i = −log p_i</code></td></tr><tr><td>Dedup (L3)</td><td><code>D = 1/Σ p_i²</code></td><td><code>Z(2)/Z(1)²</code> — the order-2 escort</td></tr><tr><td>Block sizing</td><td><code>R(n,ε) = H + √(V/n)·Q⁻¹(ε)</code></td><td><code>V = ∂²ln Z/∂β²</code></td></tr><tr><td>Shard routing</td><td><code>p(v) ∝ e^{−β·load_v}</code></td><td>occupation with <code>E_v = load_v</code></td></tr><tr><td>Makespan</td><td><code>max_v load_v</code></td><td><code>lim_{β→∞}(1/β)·ln Z</code></td></tr></tbody></table>
+<p><em>Proof of the last line.</em> With <code>E_v = load_v</code>, <code>(1/β)·ln Σ_v e^{β·load_v} = max_v load_v + (1/β)·ln Σ_v e^{−β(max−load_v)}</code>, and the second term lies in <code>[0, (ln V)/β] → 0</code>. ∎</p>
+<p><strong>One honest exception.</strong> The commitment <code>f_A</code> of §3 does <em>not</em> come from this calculus. It comes from lattice theory. We include it because it serves the same architecture, not because it is a derivative of <code>ln Z</code>. Forcing every component into one frame is the fastest way to turn a correct theory into an empty one.</p>
+<hr>
+<h2>3. The state commitment</h2>
+<h3>3.1 Definition</h3>
+<p>Fix a public matrix <code>A ∈ Z_q^{m×n}</code>, generated deterministically from a genesis constant by SHAKE-256 with rejection sampling, so every node derives it byte-identically and no parameter is hand-picked. For a ternary state vector <code>x ∈ {0,1,2}^n</code>,</p>
+<pre><code>  root = f_A(x) = A · x  mod q,       q = 3⁸ = 6561,  m = 100,  n = 1024</code></pre>
+<p>Each cell signature maps deterministically to 32 coordinate/trit pairs; adding a cell adds those columns to the root, removing a cell subtracts them.</p>
+<h3>3.2 Incremental update</h3>
+<p>Because <code>f_A</code> is a <code>Z_q</code>-module homomorphism,</p>
+<pre><code>  f_A(x + Δ·e_j) = f_A(x) + Δ·A[:,j]  (mod q)</code></pre>
+<p>so a one-cell change costs <code>Θ(m)</code> regardless of <code>n</code>. Measured (clang 16, <code>-O2</code>, Intel i5-1038NG7):</p>
+<table><thead><tr><th></th><th>ns per update</th></tr></thead><tbody><tr><td>Full recomputation of the root</td><td>63 813.2</td></tr><tr><td><strong>Incremental, Θ(m)</strong></td><td><strong>846.4</strong> — 75.4×</td></tr><tr><td>SHA-256, one 64 B block</td><td>2 904.5</td></tr><tr><td>Merkle path, 20 levels</td><td>≈ 58 090 — <strong>68.6×</strong></td></tr></tbody></table>
+<p>The incremental root was compared against a full recomputation after 20 000 consecutive updates and was <strong>byte-identical</strong>.</p>
+<p>An immediate corollary for layer 2: since <code>f_A(x) + f_A(x') = f_A(x + x')</code>, aggregating the commitments of <code>N</code> rollups is one vector addition, with no recursive proving.</p>
+<h3>3.3 Why SHA cannot do this</h3>
+<p><strong>Theorem (homomorphism–collision tension).</strong> Let <code>H : (𝒟,+) → (𝒦,⊕)</code> be a group homomorphism with <code>𝒟</code> a group and <code>|𝒦| &lt; |𝒟|</code>. Then collisions are computable in polynomial time.</p>
+<p><em>Proof.</em> <code>ker H</code> is a subgroup of <code>𝒟</code>. By the first isomorphism theorem <code>|Im H| = |𝒟|/|ker H| ≤ |𝒦| &lt; |𝒟|</code>, so <code>|ker H| &gt; 1</code> and there is <code>k ≠ 0</code> with <code>H(k) = 0</code>. Then <code>H(x+k) = H(x) ⊕ H(k) = H(x)</code> for every <code>x</code>. Finding <code>k</code> means solving the linear system <code>H(k) = 0</code> — Gaussian elimination. ∎</p>
+<p>SHA's domain is all bit strings, a full group under XOR. Were SHA homomorphic it would fall to linear algebra. Since it must resist collisions on that domain, it <em>must</em> be nonlinear — and therefore cannot support incremental update at the bit level. This is a theorem, not a design preference.</p>
+<h3>3.4 How <code>f_A</code> escapes</h3>
+<p><code>f_A</code> is a homomorphism on the full module <code>Z_q^n</code>, whose kernel is easy to find. But the <em>hash domain</em> is not <code>Z_q^n</code>; it is the short set <code>𝒳 = {0,1,2}^n</code>, which is <strong>not closed under addition</strong> (<code>1+2=3 ∉ 𝒳</code>) and therefore not a subgroup. A valid collision requires <code>x, x' ∈ 𝒳</code> with <code>A(x−x') = 0</code>, i.e. a <strong>short</strong> nonzero kernel vector — an instance of <code>SIS_{n,m,q,β=2}</code>.</p>
+<p>The theorem's hypothesis fails at exactly one point, and its conclusion fails with it. Empirically: the Gaussian kernel of a sample <code>A mod 97</code> is <code>[38,92,23,64,1,0,0,0]</code>, which satisfies <code>A·k = 0</code> but has entries spread over <code>[0,97)</code> — not a valid collision.</p>
+<p>Hardness is inherited, not invented: Ajtai (1996) and Micciancio–Regev reduce average-case SIS to worst-case approximate SVP/SIVP. No polynomial quantum algorithm is known for SVP; Shor breaks factoring and ECDLP, not lattices; Grover gives only a square-root speedup.</p>
+<h3>3.5 Honest trade-offs</h3>
+<p>Raw hashing with <code>f_A</code> is <strong>1.4× slower</strong> than SHA-256, and the matrix is large. The gain is incremental update, aggregation by addition, a formal reduction, and post-quantum standing — not throughput.</p>
+<p><code>f_A</code> provides <strong>no succinct membership proof</strong>. Applications that need one must use a separate mechanism; §6 describes ours. We do not claim <code>f_A</code> replaces Merkle trees at that function.</p>
+<p>The parameters <code>(q, m, n) = (3⁸, 100, 1024)</code> are <strong>provisional</strong>. For a SIS construction the birthday bound is <em>not</em> the security level — lattice attacks are far cheaper when compression is aggressive. An earlier illustrative parameter set in this line of work had a birthday bound of <code>2²⁰³</code> while lattice attacks put it at <code>~2¹⁷</code>, i.e. broken. Before any production use these parameters require an official lattice-estimator run and independent cryptanalysis.</p>
+<hr>
+<h2>4. Sharding</h2>
+<h3>4.1 A lower bound that no algorithm escapes</h3>
+<p><strong>Theorem 1.</strong> Assign <code>n</code> keys with loads <code>w_1..w_n ≥ 0</code> to <code>V</code> shards, each key wholly on one shard. For every assignment <code>σ</code>,</p>
+<pre><code>  M(σ) = max_v Σ_{i:σ(i)=v} w_i  ≥  max( max_i w_i , (Σ_i w_i)/V )</code></pre>
+<p><em>Proof.</em> The shard holding the heaviest key has load at least <code>max_i w_i</code>. By pigeonhole some shard holds at least <code>W/V</code>. Take the maximum. ∎</p>
+<p><strong>Corollary.</strong> <code>M/(W/V) ≥ V·p_max</code>, where <code>p_max</code> is the load fraction of the hottest key. This quantity is independent of the algorithm.</p>
+<h3>4.2 Measured on real mainnet load</h3>
+<p>Routing 8 131 real contract calls (383 contracts; the top 10 % carry 70.66 % of load) onto 64 shards:</p>
+<table><thead><tr><th>Unit</th><th>Routing</th><th>Hottest shard</th><th>vs ideal</th></tr></thead><tbody><tr><td>account</td><td>uniform hash — the status quo</td><td>2 587</td><td>20.36×</td></tr><tr><td>account</td><td>Gibbs occupation</td><td>2 513</td><td>19.78×</td></tr><tr><td>cell</td><td>uniform hash</td><td>160</td><td>1.26×</td></tr><tr><td><strong>cell</strong></td><td><strong>Gibbs occupation</strong></td><td><strong>133</strong></td><td><strong>1.047×</strong></td></tr></tbody></table>
+<p>Here <code>p_max = 2 513/8 131 = 0.3091</code>, so the bound is <code>64 × 0.3091 = 19.78×</code> — and Gibbs routing lands exactly on it. The routing is optimal and the improvement over hashing is <code>1.03×</code>, which is nothing.</p>
+<p>We publish this because it is the most useful result in the paper: it explains, rather than merely reports, why better routing does not help. It also bounds every "smarter sharding" claim made by an account-based chain, including any we might have made.</p>
+<h3>4.3 Granularity is the escape</h3>
+<p><strong>Theorem 2.</strong> If each key is split into <code>⌈w_i/q⌉</code> cells of load at most <code>q</code>, the bound becomes <code>max(q, W/V)</code>, and LPT achieves <code>M ≤ (4/3 − 1/(3V))·OPT</code> (Graham, 1969). When <code>q ≤ W/V</code> this gives <code>M/(W/V) ≤ 4/3</code> <strong>independent of the skew of the original load</strong>.</p>
+<p>Measured, sweeping the quantum (<code>W/V = 127</code>):</p>
+<table><thead><tr><th><code>q</code></th><th>cells</th><th>hash max</th><th>Gibbs max</th><th>bound <code>max(q, W/V)</code></th><th>Gibbs/ideal</th></tr></thead><tbody><tr><td>512</td><td>389</td><td>611</td><td>503</td><td>512</td><td>3.956×</td></tr><tr><td>128</td><td>414</td><td>397</td><td>146</td><td>128</td><td>1.146×</td></tr><tr><td>32</td><td>549</td><td>256</td><td>147</td><td>127</td><td>1.157×</td></tr><tr><td>8</td><td>1 206</td><td>204</td><td>140</td><td>127</td><td>1.101×</td></tr><tr><td>1</td><td>8 131</td><td>160</td><td><strong>133</strong></td><td>127</td><td><strong>1.047×</strong></td></tr></tbody></table>
+<p>The <code>q = 512</code> row lands on the predicted bound (503 ≈ 512); below <code>q = 128</code> the bound is <code>W/V</code> and the measurements track it.</p>
+<h3>4.4 The decomposition that matters</h3>
+<pre><code>  account + hash (status quo)  2 587  = 20.36× ideal
+  cell + Gibbs   (LOGOS-Σ)       133  =  1.047× ideal        ⟹ 19.45×
+      of which granularity       2 587 → 160   =  16.2×
+      of which routing             160 → 133   =   1.20×</code></pre>
+<p><strong>16.2× comes from changing the unit; 1.20× from the algorithm.</strong> Our own specification forbids attributing the improvement to Gibbs routing in any marketing material. It is also why an account-based chain cannot copy this without replacing its state model.</p>
+<hr>
+<h2>5. State: cells, dedup, and a hard ceiling</h2>
+<h3>5.1 Model</h3>
+<p>Global state is a map <code>sig → (value, refcount)</code>. Accounts hold balances, nonces and pointers; they own no bytes. Writing a value that already exists increments a refcount, allocates no cell, and <strong>does not change the state root</strong> — duplicate writes are idempotent with respect to the commitment. Fees are charged per cell touched, with fresh cells priced an order of magnitude above duplicates, because their marginal cost differs by that much.</p>
+<h3>5.2 Measured redundancy</h3>
+<table><thead><tr><th>Source (real mainnet)</th><th>Block</th><th>N cells</th><th>D cells</th><th>N/D</th><th>Saved</th></tr></thead><tbody><tr><td>transaction calldata</td><td>16 B</td><td>507 737</td><td>196 367</td><td>2.59×</td><td><strong>61.33 %</strong></td></tr><tr><td>transaction calldata</td><td>32 B</td><td>253 868</td><td>140 545</td><td>1.81×</td><td>44.64 %</td></tr><tr><td>contract bytecode (per object, byte metric)</td><td>16 B</td><td>—</td><td>—</td><td>—</td><td>21.70 %</td></tr><tr><td>contract bytecode (per object, byte metric)</td><td>64 B</td><td>—</td><td>—</td><td>—</td><td>6.05 %</td></tr></tbody></table>
+<p>The calldata result has a measurable cause rather than an assumption: <strong>62.49 % of calldata bytes are <code>0x00</code></strong>, the padding of 32-byte ABI words. Order-0 byte entropy is 3.9303 bit/byte, so the entropy floor alone is 2.035×.</p>
+<h3>5.3 The ceiling, verified</h3>
+<p><strong>Theorem 5.</strong> <code>Σ p_i²</code> is the probability that two independent samples collide, so <code>D = 1/Σ p_i²</code> is the effective number of distinct cells. Any lossless dedup scheme is bounded below by Shannon's source coding theorem, and for uniform <code>p</code> the gain is exactly 1×.</p>
+<p>Verified directly: 4 MiB of random data, 32 B blocks gives <code>N = 131 072 → D = 131 072</code>, a saving of <strong>0.00 %</strong>; content-defined chunking on the same input also gives 0.00 %. Nothing here creates bytes from nothing.</p>
+<p>A subtlety worth stating because it invites a wrong objection: dedup (3 652 KiB) goes <em>below</em> the order-0 entropy floor (3 897 KiB). This is not a violation of Shannon. <code>H₀</code> sees only single-byte statistics and is blind to repeated 32-byte blocks; the true floor is the entropy rate <code>H∞ ≤ H₀</code>, and dedup harvests exactly the gap.</p>
+<hr>
+<h2>6. Consensus and data availability</h2>
+<h3>6.1 OG-BFT</h3>
+<p>The safety core is unmodified three-phase BFT in the Tendermint/HotStuff style, safe for <code>f &lt; n/3</code> under partial synchrony. Two things change, both from occupation:</p>
+<ul><li><strong>Leader selection</strong> draws <code>p(v) ∝ e^{−β·load_v}</code> rather than uniformly, because an overloaded leader</li></ul>
+<p>  is where the p99 tail originates.</p>
+<ul><li><strong>Block sizing</strong> uses the operational rate <code>R(n,ε) = H + √(V/n)·Q⁻¹(ε)</code> with <code>H</code>, <code>V</code> measured online,</li></ul>
+<p>  rather than the asymptotic floor <code>n·H</code> — which in prior work overflowed 42 % of the time.</p>
+<h3>6.2 Data availability</h3>
+<p><code>f_A</code> gives no succinct openings (§3.5), so DA needs a separate scheme. We adopt a LeanDA-style design: Reed-Solomon at rate ½, Merkle/Poseidon commitments over a cell grid, and a STARK proving the committed object is a valid codeword, with <em>repairability</em> so recovered symbols verify against the commitment.</p>
+<p>The threat model must be consistent: pairing a lattice state root with a KZG-based DA layer would leave the weaker door open to a quantum adversary. Our specification therefore forbids KZG-based DA.</p>
+<p><strong>Our contribution here is an ordering constraint, derived from Theorem 6.</strong> Deduplication must run at the payload layer, on the data's natural frame, <em>before</em> the cell grid and the erasure code:</p>
+<table><thead><tr><th>Dedup granularity on real calldata</th><th>Bytes remaining</th><th>Gain</th></tr></thead><tbody><tr><td><strong>32 B — the real ABI frame</strong></td><td>3 652.6 KiB</td><td><strong>2.172×</strong></td></tr><tr><td>64 B</td><td>4 895.0 KiB</td><td>1.621×</td></tr><tr><td>256 B — a LeanDA-style cell grid</td><td>6 972.7 KiB</td><td>1.138×</td></tr></tbody></table>
+<p>Doing it at cell-grid granularity costs 1.9× of the gain; doing it <em>after</em> erasure coding costs all of it, since coded data is near-random and Theorem 5 then returns exactly 1×.</p>
+<p>Projected against LeanDA's <em>published</em> 907.38 KiB/s proving throughput, 2.172× fewer bytes to prove is about 4.72 s of proving saved over our 60-block window. <strong>This is a projection, not a measurement</strong>: we have not run LeanVM, and it assumes throughput linear in payload, which their own report contradicts by noting proving-time cliffs at powers of two. Real rollups also compress blobs before posting, so a figure measured on raw L1 calldata is an upper bound.</p>
+<hr>
+<h2>7. Distribution</h2>
+<p>The first problem of a new L1 after mainnet is not throughput. It is that nobody uses it. The standard answer — grants and airdrops — is a positive acquisition cost that stops working when the money stops.</p>
+<p>Exactly two systems in history reached hundreds of millions of users at near-zero acquisition cost: <strong>i-mode</strong> (NTT DoCoMo, 1999), a curated menu with a 9 % gateway fee, and <strong>Monternet</strong> (China Mobile, 2000), carrier billing with an 85:15 revenue split. LOGOS-Σ places both in the protocol layer:</p>
+<ul><li><strong>ΣMenu</strong> (pull): an on-chain dApp registry ranked by occupation, with a 9 % protocol fee on dApp</li></ul>
+<p>  revenue replacing volatile gas as the primary economic signal. On 250 839 real human comments, the top   <strong>10.42 %</strong> of channels cover 80 % of engagement — close to DoCoMo's 10.71 % curated menu ratio in 1999.</p>
+<ul><li><strong>ΣPush</strong> (push): messaging rights issued through a token bucket, with quota allocated by occupation</li></ul>
+<p>  rather than equally. Measured: equal allocation drops 68.70 % of the hottest provider's traffic;   occupation-weighted allocation cuts total drop by 1.95×.</p>
+<p>The honest caveat: when occupation is <strong>uniform</strong>, all three quota schemes tie at ≈1×. ΣPush pays off only under genuine skew — the pigeonhole bound asserting itself again, as it does at every layer here.</p>
+<hr>
+<h2>8. Implementation</h2>
+<p>A reference implementation accompanies this paper: the commitment, cell store, Gibbs router and execution layer in <code>sigma-core</code>, an OG-BFT validator in <code>sigma-node</code>, and a devnet harness. Four validator processes communicate over real HTTP with Ed25519-signed transactions.</p>
+<table><thead><tr><th>Test</th><th>Criterion</th><th>Result</th></tr></thead><tbody><tr><td>T1 consensus</td><td>all nodes at one height with the same state root</td><td>PASS</td></tr><tr><td>T2 commitment</td><td>incremental root byte-identical to recomputation</td><td>PASS</td></tr><tr><td>T3 dedup</td><td>1 200 cell writes → 302 physical cells (3.97×)</td><td>PASS</td></tr><tr><td>T4 fault tolerance</td><td>kill 1 of 4 (<code>f=1 &lt; n/3</code>), chain keeps committing</td><td>PASS</td></tr></tbody></table>
+<p>T3 traffic is devnet load we generated with the shape of real calldata; it demonstrates the mechanism, while §5 is the measurement on mainnet data.</p>
+<p>Signatures currently use Ed25519. ML-DSA (FIPS 204) is the target before mainnet; we will not hand-roll a signature scheme.</p>
+<hr>
+<h2>9. Reproducibility</h2>
+<p>Every figure derives from one dataset: Ethereum mainnet blocks 25 730 163–25 730 222, fetched over public JSON-RPC — 16 396 transactions, 8 123 805 bytes of calldata, 383 contracts, 2 734 757 bytes of bytecode. The manifest records the block range and the SHA-256 of every input, and the fetch script accepts an explicit block range so a reader obtains byte-identical inputs rather than a fresh window that would produce different numbers. Benchmarks are C11 compiled at <code>-O2</code>. Raw outputs are committed alongside the sources.</p>
+<hr>
+<h2>10. Limitations, negative results, and one correction</h2>
+<p>We list these in the body rather than an appendix.</p>
+<p><strong>Negative result 1.</strong> Gibbs routing at account granularity buys 1.03×. Theorem 1 shows this is a lower bound, not an implementation defect (§4.2).</p>
+<p><strong>Negative result 2.</strong> We hypothesised that weak bytecode dedup was frame misalignment and that content-defined chunking would fix it. A control confirms the CDC implementation works — on a deliberately 1-byte-shifted copy, fixed blocks recover 0.38 % while CDC recovers 52.17 % — but on real bytecode CDC moves 6.05 % only to 7.07 %. The hypothesis is wrong: the hottest mainnet contracts are genuinely distinct, and EIP-1167 proxies are 45 bytes and rarely in the hot-call set. A surprise came with it: on calldata, <strong>fixed chunking beats CDC by 1.65×</strong>, because ABI framing is real and CDC deliberately breaks it.</p>
+<p><strong>A correction.</strong> An earlier draft reported 0.57 % for bytecode dedup at 64 B. That was an artefact of our own benchmark, which chunked across a concatenated buffer of 383 contracts and so manufactured misalignment at every contract boundary. Chunked per object, the correct figure is <strong>6.05 %</strong>. The correction improves our number, which is why it is stated rather than quietly applied.</p>
+<p><strong>Remaining gaps.</strong> No mainnet, no circulating coin, no sale. <code>19.45×</code> is routing makespan, not throughput; OG-BFT has not been measured across <code>n</code> real machines. <code>f_A</code> parameters await an official lattice-estimator run. No independent cryptographic audit. No legal opinion on token issuance, which is a regulated activity in many jurisdictions. The reference node routes on locally observed load, which its own specification forbids — it must read load from committed state so that nodes cannot disagree.</p>
+<hr>
+<h2>11. Related work</h2>
+<p>Nakamoto (2008) and the Ethereum Yellow Paper establish the account and UTXO models this paper argues against. Tendermint (Buchman–Kwon–Milosevic) and HotStuff (Yin et al.) supply the consensus core we do not modify. Casper FFG addresses finality; Verkle trees address proof size within the Merkle paradigm rather than replacing it. Ajtai (1996), Micciancio–Regev and SWIFFT establish lattice hashing and its worst-case reduction. Graham (1969) supplies the LPT bound of Theorem 2. LeanDA supplies the post-quantum DAS design of §6.2. The distribution models are i-mode (Natsuno, 1999) and Monternet (2000), neither of which has to our knowledge been proposed as a protocol-layer mechanism before.</p>
+<hr>
+<h2>12. Conclusion</h2>
+<p>The unit of state is not an implementation detail. It determines whether redundancy can be merged, whether load can be balanced, and whether the commitment can be updated in constant time. Choosing the occupation cell instead of the account moves all three at once, and the measurements say the larger share of the gain comes from that choice rather than from any algorithm layered on top.</p>
+<p>What we are asking for is adversarial reading: break the granularity argument, attack the <code>f_A</code> parameters, or produce a counter-measurement to the claim that fixed chunking beats content-defined chunking on ABI-framed data — that clause is normative in our specification, and we would rather find it wrong here than after others build on it.</p>
+<hr>
+<h2>References</h2>
+<ol><li>S. Nakamoto. <em>Bitcoin: A Peer-to-Peer Electronic Cash System</em>. 2008.</li><li>G. Wood. <em>Ethereum: A Secure Decentralised Generalised Transaction Ledger</em> (Yellow Paper).</li><li>E. Buchman, J. Kwon, Z. Milosevic. <em>The Latest Gossip on BFT Consensus</em>. arXiv:1807.04938.</li><li>M. Yin et al. <em>HotStuff: BFT Consensus in the Lens of Blockchain</em>. arXiv:1803.05069.</li><li>Y. Gilad et al. <em>Algorand: Scaling Byzantine Agreements for Cryptocurrencies</em>. arXiv:1607.01341.</li><li>V. Buterin, V. Griffith. <em>Casper the Friendly Finality Gadget</em>. arXiv:1710.09437.</li><li>J. Kuszmaul. <em>Verkle Trees</em>. arXiv:2010.06378.</li><li>M. Ajtai. <em>Generating Hard Instances of Lattice Problems</em>. STOC 1996.</li><li>D. Micciancio, O. Regev. <em>Worst-case to Average-case Reductions Based on Gaussian Measures</em>.</li><li>V. Lyubashevsky et al. <em>SWIFFT: A Modest Proposal for FFT Hashing</em>. arXiv:cs/0703143.</li><li>R. L. Graham. <em>Bounds on Multiprocessing Timing Anomalies</em>. SIAM J. Appl. Math., 1969.</li><li>C. Dwork, N. Lynch, L. Stockmeyer. <em>Consensus in the Presence of Partial Synchrony</em>. JACM, 1988.</li><li><em>LeanDA: Design and Benchmark</em>. ethresear.ch/t/leanda-design-and-benchmark/25642, 2026.</li><li>NIST FIPS 203/204/205. Post-quantum cryptography standards.</li><li>T. Natsuno. <em>The i-mode Wireless Ecosystem</em>. 2003.</li></ol>
+<hr>
+<p><em>Companion documents: <code>ARCH_LOGOS_SIGMA_CHAIN.md</code> (architecture), <code>PROOF_LOGOS_SIGMA_CALCULUS.md</code> (six theorems with measurements), <code>SPEC_LOGOS_SIGMA_INDUSTRY.md</code> (normative specification and conformance tests), <code>ARCH_LOGOS_SIGMA_DA.md</code> (data availability). Source, benchmarks and raw outputs: <code>github.com/anhkhoavanhua/logos-sigma</code>.</em></p>
+<p>© 2026 Hua Van Anh Khoa. This is a technical document. It is not an offer, solicitation, or investment advice.</p>
+<div class="footer">Built from <code>docs/WHITEPAPER.md</code> by <code>docs/build_paper.py</code> —
+the Markdown is the single source of truth. © 2026 Hua Van Anh Khoa.</div>
+</body></html>
